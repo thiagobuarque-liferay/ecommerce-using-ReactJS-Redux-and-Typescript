@@ -1,0 +1,22 @@
+.exit_main_animation {
+	animation-name: kf_exit_main_animation;
+	animation-duration: var(--animations-duration);
+	animation-fill-mode: forwards;
+}
+
+@keyframes kf_exit_main_animation {
+	/* Animate main exiting */
+	0% {
+		opacity: 1;
+		margin-bottom: 25px;
+	}
+	50% {
+		opacity: 0;
+	}
+	100% {
+		margin-bottom: 0px;
+		opacity: 0;
+		height: 0;
+		display: none;
+	}
+}
