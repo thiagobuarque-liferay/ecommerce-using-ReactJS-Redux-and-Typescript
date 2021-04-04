@@ -25,18 +25,18 @@ export interface ISectionData {
 export function fetchProduct(): IProduct {
 	return {
 		id: 0,
-		name: "Camisa branca hollister",
-		description:
-			"This is a nice description about a product that is about to be sold.",
+		name:
+			"Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui",
+		description: "Bermuda 100% algodão, perfeita para usar",
 		old_price: 49.99,
 		new_price: 29.99,
 		images: [
-			"brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
-			"brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
-			"brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+			"bermuda-jeans-12146927_foto1_frontal.jpg",
+			"bermuda-jeans-12146927_foto2_costas.jpg",
+			"bermuda-jeans-12146927_foto3_lateral.jpg",
 		],
 		sizes: ["P", "M"],
-		colors: ["#fff", "#000"],
+		colors: ["#000"],
 	};
 }
 
@@ -47,45 +47,45 @@ export function fetchData(): ISectionData[] {
 			products: [
 				{
 					id: 0,
-					name: "Camisa branca hollister",
+					name: "Bermuda feminina preta",
 					old_price: 49.99,
 					new_price: 29.99,
-					image: "brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+					image: "bermuda-jeans-12146927_foto1_frontal.jpg",
 				},
 				{
 					id: 1,
-					name: "Camisa branca hollister",
+					name: "Bermuda feminina preta",
 					old_price: 49.99,
 					new_price: 29.99,
-					image: "brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+					image: "bermuda-jeans-12146927_foto1_frontal.jpg",
 				},
 				{
 					id: 2,
-					name: "Camisa branca hollister",
+					name: "Bermuda feminina preta",
 					old_price: 49.99,
 					new_price: 29.99,
-					image: "brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+					image: "bermuda-jeans-12146927_foto1_frontal.jpg",
 				},
 				{
 					id: 3,
-					name: "Camisa branca hollister",
+					name: "Bermuda feminina preta",
 					old_price: 49.99,
 					new_price: 29.99,
-					image: "brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+					image: "bermuda-jeans-12146927_foto1_frontal.jpg",
 				},
 				{
 					id: 4,
-					name: "Camisa branca hollister",
+					name: "Bermuda feminina preta",
 					old_price: 49.99,
 					new_price: 29.99,
-					image: "brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+					image: "bermuda-jeans-12146927_foto1_frontal.jpg",
 				},
 				{
 					id: 5,
-					name: "Camisa branca hollister",
+					name: "Bermuda feminina preta",
 					old_price: 49.99,
 					new_price: 29.99,
-					image: "brian-wangenheim-nWFGjXqWEBw-unsplash.jpg",
+					image: "bermuda-jeans-12146927_foto1_frontal.jpg",
 				},
 			],
 		},

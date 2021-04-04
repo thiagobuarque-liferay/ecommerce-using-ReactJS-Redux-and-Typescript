@@ -1,7 +1,7 @@
 import React from "react";
 import { SHeader } from "./Header.styles";
 
-import { ReactComponent as Cart } from "../../media/icons/ecommerce/044-shopping cart.svg";
+import { ReactComponent as Cart } from "../../media/icons/044-shopping cart.svg";
 import logo from "../../media/clothing_store_logo.png";
 
 interface props {}

@@ -18,12 +18,17 @@ export const SProductsContainer = styled.div`
 	}
 
 	div.products_section__content {
-		display: grid;
-		grid-template-columns: 100%;
-		justify-content: center;
-		row-gap: 50px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		// grid-template-columns: auto;
+		// justify-content: center;
+		// row-gap: 50px;
 
 		@media screen and (min-width: 660px) {
+			display: grid;
+			row-gap: 50px;
+			justify-content: center;
 			grid-template-columns: auto auto;
 			column-gap: 50px;
 		}

@@ -3,13 +3,9 @@ import styled from "styled-components";
 import MobileBackground from "../../media/images/angelo-pantazis-h0AnGGgseio-unsplash.jpg";
 import DesktopBackground from "../../media/images/igor-rodrigues-pWlJiKKgIj8-unsplash.jpg";
 
-interface props {
-	exit_animation_duration: number;
-}
-
-export const SMain = styled.main<props>`
+export const SMain = styled.main`
 	width: 100%;
-	height: 90vh;
+	// height: 90vh;
 	position: relative;
 	line-height: 1;
 

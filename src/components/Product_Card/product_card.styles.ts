@@ -3,8 +3,14 @@ import styled from "styled-components";
 export const SProductCard = styled.div`
 	position: relative;
 
+	width: 100%;
+	max-width: 520px;
+
+	margin-bottom: 50px;
+
 	@media screen and (min-width: 660px) {
 		width: 350px;
+		margin-bottom: 0px;
 	}
 
 	a {
@@ -31,6 +37,10 @@ export const SProductCard = styled.div`
 		@media screen and (max-width: 285px) {
 			width: 250px;
 			height: 400px;
+		}
+
+		@media screen and (min-width: 500px) {
+			height: 700px;
 		}
 
 		@media screen and (min-width: 660px) {

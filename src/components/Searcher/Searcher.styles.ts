@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-import { ReactComponent as _IconSearch } from "../../media/icons/business/014-search.svg";
+import { ReactComponent as _IconSearch } from "../../media/icons/014-search.svg";
 
 export const IconSearch = styled(_IconSearch)`
 	width: 28px;
@@ -53,7 +53,6 @@ export const SSearcher = styled.div`
 	form#searcher {
         z-index: 2;
 		position: relative;
-		height: 60px;
 
 		width: 100%;
 		max-width: 1100px;
@@ -75,7 +74,7 @@ export const SSearcher = styled.div`
 			width: 100%;
 			height: 100%;
 
-			padding: 20px 50px 20px 16px;
+			padding: 20px 50px 20px 16px !important;
 
 			color: #313131;
 

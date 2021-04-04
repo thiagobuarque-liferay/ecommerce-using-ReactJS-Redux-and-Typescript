@@ -1,10 +1,14 @@
-// import * as React from 'react'
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
+
+//Components
+import { ReactComponent as IconBack } from "../../media/icons/back-7.svg";
+import { ReactComponent as IconNext } from "../../media/icons/next-10.svg";
+import ProductDetails from "./ProductDetails";
 
 // Styles
 import "./_append_classes.css";
 
-import { SProduct, SproductImages, SProductDetails } from "./Product.styles";
+import { SProduct, SProductImages } from "./Product.styles";
 
 // Functions
 import { fetchProduct } from "../../data";
@@ -13,22 +17,43 @@ import { fetchProduct } from "../../data";
 import { IProduct } from "../../data";
 
 const Product: React.FC<IProduct> = () => {
-	const $description = useRef<HTMLDivElement>(null);
+	// Margin of error for browsers that round pixel values based on %.
+	// It ended up in a small error of pixels like: 1019 of 1020 pixels in total
+	const marginOfError = 10;
+
+	const $imagesSection = useRef<HTMLDivElement>(null);
+	const $imagesParent = useRef<HTMLDivElement>(null);
+	const firstLoad = useRef(true);
+
 	const [data, setData] = useState<IProduct | null>(null);
+	const [currentImagesXScroll, setCurrentImagesXScroll] = useState(0);
 
-	const selectSize = (e: { target: any }): void => {
-		const $selectedPrice = document.getElementsByClassName("size_focus")[0];
+	const slideLeft = (): void => {
+		if ($imagesSection.current) {
+			const newValue =
+				$imagesSection.current.clientWidth + currentImagesXScroll;
 
-		$selectedPrice?.classList.remove("size_focus");
-		e.target?.classList.add("size_focus");
+			setCurrentImagesXScroll(newValue > 0 ? 0 : newValue);
+		}
 	};
 
-	const selectColor = (e: { target: any }): void => {
-		const $selectedPrice = document.getElementsByClassName("color_focus")[0];
+	const slideRight = (): void => {
+		if ($imagesSection.current && $imagesParent.current) {
+			const newValue =
+				currentImagesXScroll - $imagesSection.current.clientWidth;
 
-		$selectedPrice?.classList.remove("color_focus");
-		e.target?.classList.add("color_focus");
+			setCurrentImagesXScroll(
+				Math.abs(newValue) >= $imagesParent.current.clientWidth - marginOfError
+					? currentImagesXScroll
+					: newValue
+			);
+		}
 	};
+
+	useEffect(() => {
+		if (firstLoad.current)
+			window.addEventListener("resize", () => setCurrentImagesXScroll(0));
+	});
 
 	if (!data) {
 		setTimeout(() => setData(fetchProduct()), 1000);
@@ -37,70 +62,38 @@ const Product: React.FC<IProduct> = () => {
 
 	return (
 		<SProduct>
-			<h4 id="product_name">Camiseta branca holister - coleção verão</h4>
-			<SproductImages>
-				{data.images.map((image, i) => (
-					<img src={require("../../media/images/" + image).default} />
-				))}
-			</SproductImages>
-			<SProductDetails>
-				<div id="product_price_container">
-					{data.old_price ? (
-						<span id="product_old_price">R$ {data.old_price}</span>
-					) : (
-						``
-					)}
-					<span id="product_new_price">R$ {data.new_price}</span>
+			<h4 id="product_name">{data.name}</h4>
+			<SProductImages ref={$imagesSection}>
+				<button
+					id="btn_left_carousel_product_images"
+					type="button"
+					onClick={slideLeft}
+				>
+					<IconBack />
+				</button>
+				<button
+					id="btn_right_carousel_product_images"
+					type="button"
+					onClick={slideRight}
+				>
+					<IconNext />
+				</button>
+
+				<div
+					ref={$imagesParent}
+					style={{ transform: `translateX(${currentImagesXScroll}px)` }}
+				>
+					{data.images.map((image, i) => (
+						<img
+							key={i}
+							src={require("../../media/images/" + image).default}
+							alt=""
+						/>
+					))}
 				</div>
-				<div id="product_sizes_container">
-					<span id="product_sizes_label">Tamanhos disponíveis</span>
-					<div>
-						{data.sizes?.map((size, i) => (
-							<span
-								key={i}
-								className={`product_size${i == 0 ? " size_focus" : ""}`}
-								onClick={selectSize}
-							>
-								{size}
-							</span>
-						))}
-					</div>
-				</div>
-				<div id="product_colors_container">
-					<span id="product_colors_label">Cores disponíveis</span>
-					<div>
-						{data.colors?.map((color, i) => (
-							<span
-								key={i}
-								className={`product_color${i == 0 ? " color_focus" : ""}`}
-								style={{ backgroundColor: "" + color }}
-								onClick={selectColor}
-							></span>
-						))}
-					</div>
-				</div>
-				<div id="calculate_shipping_container">
-					<span id="product_shipping_label">Calcule o frete</span>
-					<form action="POST">
-						<input type="text" placeholder="Digite seu CEP" />
-						<button type="submit">Calcular</button>
-					</form>
-				</div>
-				<div id="product_description_container">
-					<button
-						type="button"
-						onClick={() =>
-							$description.current?.classList.toggle("show_description")
-						}
-					>
-						<span>Ver detalhes do produto</span>
-						<span>+</span>
-					</button>
-					<div ref={$description} id="product_description">
-						<p>{data.description}</p>
-					</div>
-				</div>
-			</SProductDetails>
+			</SProductImages>
+			<ProductDetails data={data} />
+			<button type="button" />
 		</SProduct>
 	);
 };
