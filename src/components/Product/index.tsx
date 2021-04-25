@@ -1,58 +1,35 @@
 import React, { useEffect, useState, useRef } from "react";
 
-//Components
-import { ReactComponent as IconBack } from "../../media/icons/back-7.svg";
-import { ReactComponent as IconNext } from "../../media/icons/next-10.svg";
 import ProductDetails from "./ProductDetails";
+import ProductImages from "./ProductImages";
 
-// Styles
+import { SProduct, SProductDescription } from "./Product.styles";
+
 import "./_append_classes.css";
 
-import { SProduct, SProductImages } from "./Product.styles";
-
-// Functions
 import { fetchProduct } from "../../data";
 
-// Types
 import { IProduct } from "../../data";
 
 const Product: React.FC<IProduct> = () => {
-	// Margin of error for browsers that round pixel values based on %.
-	// It ended up in a small error of pixels like: 1019 of 1020 pixels in total
-	const marginOfError = 10;
-
-	const $imagesSection = useRef<HTMLDivElement>(null);
-	const $imagesParent = useRef<HTMLDivElement>(null);
+	const $description = useRef<HTMLDivElement>(null);
+	const $mobileBtnAddToCart = useRef<HTMLButtonElement>(null);
 	const firstLoad = useRef(true);
 
 	const [data, setData] = useState<IProduct | null>(null);
-	const [currentImagesXScroll, setCurrentImagesXScroll] = useState(0);
 
-	const slideLeft = (): void => {
-		if ($imagesSection.current) {
-			const newValue =
-				$imagesSection.current.clientWidth + currentImagesXScroll;
+	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520 ? true : false);
 
-			setCurrentImagesXScroll(newValue > 0 ? 0 : newValue);
-		}
-	};
-
-	const slideRight = (): void => {
-		if ($imagesSection.current && $imagesParent.current) {
-			const newValue =
-				currentImagesXScroll - $imagesSection.current.clientWidth;
-
-			setCurrentImagesXScroll(
-				Math.abs(newValue) >= $imagesParent.current.clientWidth - marginOfError
-					? currentImagesXScroll
-					: newValue
-			);
-		}
+	const handleResize = (): void => {
+		if (window.innerWidth <= 520) setShowAddToCartMobile(true);
+		else setShowAddToCartMobile(false);
 	};
 
 	useEffect(() => {
-		if (firstLoad.current)
-			window.addEventListener("resize", () => setCurrentImagesXScroll(0));
+		if (firstLoad.current) {
+			firstLoad.current = false;
+			window.addEventListener("resize", handleResize);
+		}
 	});
 
 	if (!data) {
@@ -62,38 +39,26 @@ const Product: React.FC<IProduct> = () => {
 
 	return (
 		<SProduct>
+			{showAddToCartMobile ? (
+				<button ref={$mobileBtnAddToCart} id="mobile_btn_add_to_cart" type="button">
+					ADICIONAR AO CARRINHO
+				</button>
+			) : (
+				``
+			)}
 			<h4 id="product_name">{data.name}</h4>
-			<SProductImages ref={$imagesSection}>
-				<button
-					id="btn_left_carousel_product_images"
-					type="button"
-					onClick={slideLeft}
-				>
-					<IconBack />
-				</button>
-				<button
-					id="btn_right_carousel_product_images"
-					type="button"
-					onClick={slideRight}
-				>
-					<IconNext />
-				</button>
-
-				<div
-					ref={$imagesParent}
-					style={{ transform: `translateX(${currentImagesXScroll}px)` }}
-				>
-					{data.images.map((image, i) => (
-						<img
-							key={i}
-							src={require("../../media/images/" + image).default}
-							alt=""
-						/>
-					))}
-				</div>
-			</SProductImages>
+			<ProductImages images={data.images} />
 			<ProductDetails data={data} />
-			<button type="button" />
+			<SProductDescription id="product_description_container">
+				<button type="button" onClick={() => $description.current?.classList.toggle("show_description")}>
+					<span>Ver detalhes do produto</span>
+					<span>+</span>
+				</button>
+				<div ref={$description} id="product_description">
+					<span className="product_section_label">Decrição</span>
+					<p>{data.description}</p>
+				</div>
+			</SProductDescription>
 		</SProduct>
 	);
 };

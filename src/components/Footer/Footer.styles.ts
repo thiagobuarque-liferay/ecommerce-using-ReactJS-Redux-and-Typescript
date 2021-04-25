@@ -6,12 +6,14 @@ export const SFooter = styled.footer`
 
 	background: #f1f1f1;
 
-	margin-top: 50px;
-
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	flex-direction: column;
+
+	@media screen and (min-width: 1024px) {
+		margin-top: 50px;
+	}
 
 	span {
 		font-size: 14px;

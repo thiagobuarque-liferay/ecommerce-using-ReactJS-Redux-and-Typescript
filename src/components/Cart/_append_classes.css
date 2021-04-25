@@ -1,0 +1,9 @@
+.hide_cart {
+	margin-right: -100vw !important;
+}
+
+@media screen and(min-width: 1024px) {
+	.hide_cart {
+		margin-right: -400px !important;
+	}
+}

@@ -28,7 +28,7 @@ export const IconSearch = styled(_IconSearch)`
 	}
 `;
 
-export const SSearcher = styled.div`
+export const SSearcherContainer = styled.div`
     position: relative;
 
     width: 100%;
@@ -39,7 +39,6 @@ export const SSearcher = styled.div`
 
 	display: flex;
 	align-items: center;
-	// justify-content: flex-start;
     flex-direction: column;
 
 	padding: 0 10px;
@@ -50,96 +49,95 @@ export const SSearcher = styled.div`
 		height: 160px;
 	}
 
-	form#searcher {
-        z-index: 2;
-		position: relative;
+`;
 
+export const SSearcher = styled.form`
+	z-index: 2;
+	position: relative;
+
+	width: 100%;
+	max-width: 1100px;
+
+	background: #f2f2f2;
+
+	border-radius: 14px;
+
+	@media screen and (min-width: 760px) {
+		height: 80px;
+	}
+
+	@media screen and (min-width: 1020px) {
+		height: 100px;
+		border-radius: 25px;
+	}
+
+	input {
 		width: 100%;
-		max-width: 1100px;
+		height: 100%;
 
-		background: #f2f2f2;
+		padding: 20px 50px 20px 16px !important;
 
-		border-radius: 14px;
+		color: #313131;
+
+		font-size: 14px;
+		font-weight: 600;
 
 		@media screen and (min-width: 760px) {
-			height: 80px;
+			font-size: 18px;
 		}
 
 		@media screen and (min-width: 1020px) {
-			height: 100px;
-			border-radius: 25px;
-		}
-
-		input {
-			width: 100%;
-			height: 100%;
-
-			padding: 20px 50px 20px 16px !important;
-
-			color: #313131;
-
-			font-size: 14px;
-			font-weight: 600;
-
-			@media screen and (min-width: 760px) {
-				font-size: 18px;
-			}
-
-			@media screen and (min-width: 1020px) {
-				padding: 20px 50px 20px 36px;
-			}
+			padding: 20px 50px 20px 36px;
 		}
 	}
+`;
 
-	div#searcher_suggestions {
-		width: 100%;
-		max-width: 1000px;
-        height: 40px;
+export const SSearchSuggestions = styled.div`
+	width: 100%;
+	max-width: 1000px;
+	height: 40px;
 
-        z-index: 0;
+	z-index: 0;
 
-		overflow-x: scroll;
+	overflow-x: scroll;
 
-        transition: margin 0.2s ease-in, opacity 0.2s ease-in;
+	transition: margin 0.2s ease-in, opacity 0.2s ease-in;
 
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		
-        padding: 0 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 
-        @media screen and (min-width: 760px) {
-            overflow: hidden;
-        }
+	padding: 0 14px;
 
-		a {
-			text-decoration: none;
-			font-size: 14px;
-			font-weight: 600;
-			color: #000000;
+	@media screen and (min-width: 760px) {
+		overflow: hidden;
+	}
 
-            margin: 0 12px;
+	a {
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 600;
+		color: #313131;
 
-            @media screen and (min-width: 760px) {
-                font-size: 16px;
-                margin: 0 16px;
-            }
+		margin: 0 12px;
 
-            @media screen and (min-width: 1020px) {
-                font-size: 18px;
-                margin: 0 18px;
-            }
-
-            @media screen and (min-width: 1200px) {
-                font-size: 18px;
-                margin: 0 22px;
-            }
-
-			&:hover{
-				color: rgba(0,0,0,0.8);
-			}
+		@media screen and (min-width: 760px) {
+			font-size: 16px;
+			margin: 0 16px;
 		}
 
-        
+		@media screen and (min-width: 1020px) {
+			font-size: 18px;
+			margin: 0 18px;
+		}
+
+		@media screen and (min-width: 1200px) {
+			font-size: 18px;
+			margin: 0 22px;
+		}
+
+		&:hover {
+			color: rgba(0, 0, 0, 0.8);
+		}
 	}
 `;

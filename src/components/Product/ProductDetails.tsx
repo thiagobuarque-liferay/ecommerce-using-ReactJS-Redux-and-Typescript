@@ -1,8 +1,17 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 
-import { SProductDetails } from "./ProductDetails.styles";
+import {
+	SProductDetails,
+	SProductPrice,
+	SProductSizes,
+	SProductColors,
+	SDesktopButtonsContainer,
+	SBtnAddToCart,
+	SBtnBuy,
+	SCalculateShipping,
+} from "./ProductDetails.styles";
+import { ReactComponent as IconAddToCart } from "../../media/icons/004-shopping cart.svg";
 
-// Types
 import { IProduct } from "../../data";
 
 const selectSize = (e: { target: any }): void => {
@@ -23,33 +32,47 @@ interface props {
 	data: IProduct;
 }
 const ProductDetails: React.FC<props> = ({ data }) => {
-	const $description = useRef<HTMLDivElement>(null);
+	const $desktopButton = useRef<HTMLDivElement>(null);
+
+	const [firstRender, setFirstRender] = useState(true);
+	const [showDesktopButtons, setShowDesktopButtons] = useState(window.innerWidth <= 520 ? false : true);
+
+	const handleResize = (): void => {
+		if (window.innerWidth <= 520) {
+			setShowDesktopButtons(false);
+		} else {
+			setShowDesktopButtons(true);
+		}
+	};
+
+	const handleCalculateShipping = (e: any): void => {
+		e.preventDefault();
+	};
+
+	useState(() => {
+		if (firstRender) {
+			setFirstRender(false);
+			window.addEventListener("resize", handleResize);
+		}
+	});
 
 	return (
 		<SProductDetails>
-			<div id="product_price_container">
-				{data.old_price ? (
-					<span id="product_old_price">R$ {data.old_price}</span>
-				) : (
-					``
-				)}
+			<SProductPrice id="product_price_container">
+				{data.old_price ? <span id="product_old_price">R$ {data.old_price}</span> : ``}
 				<span id="product_new_price">R$ {data.new_price}</span>
-			</div>
-			<div id="product_sizes_container">
+			</SProductPrice>
+			<SProductSizes id="product_sizes_container">
 				<span className="product_section_label">Tamanhos disponíveis</span>
 				<div>
 					{data.sizes?.map((size, i) => (
-						<span
-							key={i}
-							className={`product_size${i === 0 ? " size_focus" : ""}`}
-							onClick={selectSize}
-						>
+						<span key={i} className={`product_size${i === 0 ? " size_focus" : ""}`} onClick={selectSize}>
 							{size}
 						</span>
 					))}
 				</div>
-			</div>
-			<div id="product_colors_container">
+			</SProductSizes>
+			<SProductColors id="product_colors_container">
 				<span className="product_section_label">Cores disponíveis</span>
 				<div>
 					{data.colors?.map((color, i) => (
@@ -61,29 +84,27 @@ const ProductDetails: React.FC<props> = ({ data }) => {
 						></span>
 					))}
 				</div>
-			</div>
-			<div id="calculate_shipping_container">
+			</SProductColors>
+			{showDesktopButtons ? (
+				<SDesktopButtonsContainer ref={$desktopButton} id="product_desktop_buttons">
+					<SBtnAddToCart type="button" id="btn_add_to_cart">
+						<IconAddToCart />
+						<span>Adicionar ao carrinho</span>
+					</SBtnAddToCart>
+					<SBtnBuy type="button" id="btn_buy">
+						Comprar
+					</SBtnBuy>
+				</SDesktopButtonsContainer>
+			) : (
+				``
+			)}
+			<SCalculateShipping id="calculate_shipping_container">
 				<span className="product_section_label">Calcule o frete</span>
-				<form action="POST">
+				<form action="POST" onSubmit={handleCalculateShipping}>
 					<input type="text" placeholder="Digite seu CEP" />
 					<button type="submit">Calcular</button>
 				</form>
-			</div>
-			<div id="product_description_container">
-				<button
-					type="button"
-					onClick={() =>
-						$description.current?.classList.toggle("show_description")
-					}
-				>
-					<span>Ver detalhes do produto</span>
-					<span>+</span>
-				</button>
-				<div ref={$description} id="product_description">
-					<span className="product_section_label">Decrição</span>
-					<p>{data.description}</p>
-				</div>
-			</div>
+			</SCalculateShipping>
 		</SProductDetails>
 	);
 };

@@ -12,52 +12,54 @@ export const SHeader = styled.header`
 	padding: 0 15px;
 
 	border-bottom: 1px solid #d7d7d7;
+`;
 
-	#nav_content {
-		width: 100%;
-		max-width: 1200px;
-		height: 100%;
+export const SNavContent = styled.div`
+	width: 100%;
+	max-width: 1200px;
+	height: 100%;
 
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 
-		@media screen and (min-width: 1400px) {
-			max-width: 1300px;
-		}
+	@media screen and (min-width: 1400px) {
+		max-width: 1300px;
+	}
 
-		#nav_logo {
-			width: 140px;
-		}
+	#nav_logo {
+		width: 140px;
+	}
+`;
 
-		#nav__cart_container {
-			position: relative;
-			width: 30px;
+export const SNavCartContainer = styled.div`
+	position: relative;
+	width: 30px;
 
-			> svg {
-				width: 30px;
-				height: 30px;
-			}
+	cursor: pointer;
 
-			> div {
-				font-size: 12px;
-				color: #fff;
-				font-weight: bold;
+	> svg {
+		width: 30px;
+		height: 30px;
+	}
 
-				background: var(--highlight-color);
-				border-radius: 50%;
+	> div {
+		font-size: 12px;
+		color: #fff;
+		font-weight: bold;
 
-				position: absolute;
-				top: -5px;
-				right: -5px;
+		background: var(--highlight-color);
+		border-radius: 50%;
 
-				width: 17px;
-				height: 17px;
+		position: absolute;
+		top: -5px;
+		right: -5px;
 
-				text-align: center;
+		width: 17px;
+		height: 17px;
 
-				line-height: 18px;
-			}
-		}
+		text-align: center;
+
+		line-height: 18px;
 	}
 `;

@@ -27,77 +27,77 @@ export const SMain = styled.main`
 	> img {
 		width: 100%;
 	}
+`;
 
-	> div#main-content {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
+export const SMainContent = styled.div`
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
 
-		background-color: rgba(0, 0, 0, 0.1);
+	background-color: rgba(0, 0, 0, 0.1);
 
-		z-index: 1;
+	z-index: 1;
 
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
 
-		text-align: center;
+	text-align: center;
 
-		#main_text {
-			color: #ff6073;
-			font-size: 32px;
-			font-weight: 800;
+	#main_text {
+		color: #ff6073;
+		font-size: 32px;
+		font-weight: 800;
 
-			margin: 0;
+		margin: 0;
 
-			@media screen and (min-width: 600px) {
-				font-size: 48px;
-			}
-
-			@media screen and (min-width: 720px) {
-				font-size: 56px;
-			}
+		@media screen and (min-width: 600px) {
+			font-size: 48px;
 		}
 
-		#secondary_text {
-			color: #fff;
-			font-size: 14px;
-			font-weight: 700;
-			margin: 8px 0 22px 0;
-			letter-spacing: 0.05em;
+		@media screen and (min-width: 720px) {
+			font-size: 56px;
+		}
+	}
 
-			@media screen and (min-width: 600px) {
-				font-size: 22px;
-			}
+	#secondary_text {
+		color: #fff;
+		font-size: 14px;
+		font-weight: 700;
+		margin: 8px 0 22px 0;
+		letter-spacing: 0.05em;
 
-			@media screen and (min-width: 720px) {
-				font-size: 22px;
-				font-weight: 800;
-			}
+		@media screen and (min-width: 600px) {
+			font-size: 22px;
 		}
 
-		> button {
-			width: 170px;
-			border-radius: 5px;
-			padding: 12px;
-			background: #fff;
-
+		@media screen and (min-width: 720px) {
+			font-size: 22px;
 			font-weight: 800;
-			color: var(--highlight-color);
-			letter-spacing: 1px;
+		}
+	}
 
-			@media screen and (min-width: 600px) {
-				width: 200px;
-				padding: 16px;
-				font-size: 18px;
-			}
+	> button {
+		width: 170px;
+		border-radius: 5px;
+		padding: 12px;
+		background: #fff;
 
-			@media screen and (min-width: 720px) {
-				font-size: 20px;
-			}
+		font-weight: 800;
+		color: var(--highlight-color);
+		letter-spacing: 1px;
+
+		@media screen and (min-width: 600px) {
+			width: 200px;
+			padding: 16px;
+			font-size: 18px;
+		}
+
+		@media screen and (min-width: 720px) {
+			font-size: 20px;
 		}
 	}
 `;
