@@ -1,175 +1,198 @@
 import styled from "styled-components";
 
 export const SProductDetails = styled.div`
-    width: 100%;
+	width: 100%;
 
-    @media screen and (min-width: 800px){
-        grid-area: pd;
-    }
+	@media screen and (min-width: 800px) {
+		grid-area: pdetails;
+	}
 
-    .product_section_label{
-        font-size: 18px;
+	.product_section_label {
+		font-size: 16px;
+
+		@media screen and (min-width: 500px) {
+			font-size: 18px;
+		}
+	}
+`;
+export const SProductPrice = styled.div`
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+
+    text-align: left;
+
+    span#product_old_price{
+        font-size 18px;
+        text-decoration: line-through;
 
         @media screen and (min-width: 500px){
             font-size: 20px;
         }
     }
 
-    div#product_price_container{
-        margin-top: 10px;
-        display: flex;
-        flex-direction: column;
+    span#product_new_price{
+        font-size 28px;
+        color: var(--highlight-color);
+        margin-top: 4px;
 
-        text-align: left;
-
-        span#product_old_price{
-            font-size 18px;
-            text-decoration: line-through;
-
-            @media screen and (min-width: 500px){
-                font-size: 20px;
-            }
-        }
-
-        span#product_new_price{
-            font-size 28px;
-            color: var(--highlight-color);
-            margin-top: 4px;
-
-            @media screen and (min-width: 500px){
-                font-size: 32px;
-            }
+        @media screen and (min-width: 500px){
+            font-size: 32px;
         }
     }
+`;
 
-    div#product_sizes_container{
-        width: 100%;
-        margin-top: 20px;
+export const SProductSizes = styled.div`
+	width: 100%;
+	margin-top: 20px;
 
-        > div{
-            display: flex;
-            align-items: center;
+	> div {
+		display: flex;
+		align-items: center;
 
-            margin-top: 15px;
+		margin-top: 15px;
 
-            .product_size{
-                width: 32px;
-                height: 32px;
+		.product_size {
+			width: 32px;
+			height: 32px;
 
-                background: #E8E8E8;
+			background: #e8e8e8;
 
-                margin-right: 4px;
-                padding: 6px;
-                border-radius: 5px;
+			margin-right: 4px;
+			padding: 6px;
+			border-radius: 5px;
 
-                text-align: center;
-                font-weight: bold;
+			text-align: center;
+			font-weight: bold;
 
-                cursor: pointer;
-            }
-        }        
-    }
+			cursor: pointer;
+		}
+	}
+`;
 
-    div#product_colors_container{
-        width: 100%;
-        margin-top: 20px;
+export const SProductColors = styled.div`
+	width: 100%;
+	margin-top: 20px;
 
-        > div{
-            display: flex;
-            align-items: center;
+	> div {
+		display: flex;
+		align-items: center;
 
-            margin-top: 10px;
+		margin-top: 10px;
 
-            .product_color{
-                width: 32px;
-                height: 32px;
+		.product_color {
+			width: 32px;
+			height: 32px;
 
-                padding: 6px;
-                
-                border-radius: 5px;
+			padding: 6px;
 
-                margin-right: 4px;
+			border-radius: 5px;
 
-                cursor: pointer;
-            }
-        }        
-    }
+			margin-right: 4px;
 
-    div#calculate_shipping_container{
-        width: 100%;
+			cursor: pointer;
+		}
+	}
+`;
 
-        margin-top: 20px;
+export const SDesktopButtonsContainer = styled.div`
+	width: 100%;
+	height: 50px;
 
-        form{
-            margin-top: 10px;
+	margin-top: 20px;
 
-            input{
-                border: 1px solid #909090;
-                width: 150px;
+	display: flex;
+	align-items: center;
+`;
 
-                padding: 6px;
+const DesktopButton = styled.button`
+	font-weight: 600;
 
-                border-radius: 5px;
+	border-radius: 5px;
 
-                font-size: 14px;
-                font-weight: 500;
-            }
+	padding: 12px;
+	height: 50px;
+`;
 
-            button{
-                margin-left: 10px;
-                padding: 7px 12px;
-                font-size: 14px;
+export const SBtnAddToCart = styled(DesktopButton)`
+	width: 40%;
+	background: #e8e8e8;
+	font-size: 16px;
 
-                border-radius: 5px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 
-                background: var(--highlight-color);
-                color: #fff;
-                font-weight: 600;
+	transition: background 0.1s ease-out;
 
-                cursor: pointer;
-            }
-        }
-    }
+	&:hover {
+		background: #e4e3e3;
+	}
 
-    div#product_description_container{
-        width 100%;
+	span {
+		margin: 0;
+		font-size: 18px;
+		text-align: left;
+		margin-left: 12px;
+		color: #313131;
+	}
 
-        margin-top: 20px;
+	svg {
+		width: 36px;
+		height: 36px;
+		fill: #313131;
+	}
+`;
 
-        > button{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+export const SBtnBuy = styled(DesktopButton)`
+	width: calc(60% - 15px);
+	background: #313131;
+	margin-left: 10px;
 
-            width: 100%;
-            padding: 4px 8px;
-            margin-bottom: 10px;
+	color: #fff;
 
-            background: #E8E8E8;
+	font-size: 24px;
+	text-align: center;
 
-            border-radius: 3px;
+	transition: background 0.1s ease-out;
 
-            span{
-                font-size: 14px;
-                font-weight: 500;
-                color: #000;
-            }
+	&:hover {
+		background: #212121;
+	}
+`;
 
-            // '+' symbol
-            span:nth-child(2){
-                font-size: 18px;
-            }
-        }
+export const SCalculateShipping = styled.div`
+	width: 100%;
 
-        > div {
-            height: 0;
-            transition: height 0.3s ease-in;
+	margin-top: 20px;
 
-            overflow: hidden;
+	form {
+		margin-top: 10px;
 
-            p{  
-                font-size: 14px;
-            }
-        }
-    }
+		input {
+			border: 1px solid #909090;
+			width: 150px;
+
+			padding: 6px;
+
+			border-radius: 5px;
+
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		button {
+			margin-left: 10px;
+			padding: 7px 12px;
+			font-size: 14px;
+
+			border-radius: 5px;
+
+			background: var(--highlight-color);
+			color: #fff;
+			font-weight: 600;
+
+			cursor: pointer;
+		}
+	}
 `;

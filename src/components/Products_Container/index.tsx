@@ -1,16 +1,12 @@
-// Components
+import React from "react";
+
 import ProductCard from "../Product_Card";
 
-// Styled components
 import { SProductsContainer } from "./Product_Container.styles";
 
-// Types
 import { ISectionData } from "../../data";
 
-const ProductsContainer: React.FC<ISectionData> = ({
-	section_title,
-	products,
-}) => {
+const ProductsContainer: React.FC<ISectionData> = ({ section_title, products }) => {
 	return (
 		<SProductsContainer className="container">
 			<h4 className="products_section__title">{section_title}</h4>
