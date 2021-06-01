@@ -1,4 +1,6 @@
 
 # Ecommerce using ReactJS and Typescript 
 
-### Trabalho em progresso... 🔨
+### Work in progress... 🔨
+
+**but you can look at the code that is done**
