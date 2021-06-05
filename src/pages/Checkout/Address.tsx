@@ -55,9 +55,6 @@ const Address: React.FC<props> = ({ history }) => {
 				</div>
 			</AddressDetailsContainer>
 
-			<span className="required_items_message">
-				<span className="required_item">*</span> Obrigatório
-			</span>
 			<button
 				className="left_container_next_button"
 				onClick={(e) => {
