@@ -176,6 +176,10 @@ export const SProductDescription = styled.div`
 
 		overflow: hidden;
 
+		span.product_section_label{
+			font-weight: 600;
+		}
+
 		@media screen and (min-width: 800px){
 			height: auto;
 		}

@@ -45,6 +45,10 @@ export const SCartItemData = styled.div`
 	span.cart_item_quantity_label {
 		font-size: 12px;
 		text-transform: uppercase;
+
+		@media screen and (max-width: 300px) {
+			font-size: 11px;
+		}
 	}
 `;
 
@@ -64,6 +68,10 @@ export const SCartItemDetails = styled.div`
 
 		&:nth-child(2){
 			margin-left: 15px;
+		}
+
+		@media screen and (max-width: 300px) {
+			font-size: 10px;
 		}
 	}
 `;

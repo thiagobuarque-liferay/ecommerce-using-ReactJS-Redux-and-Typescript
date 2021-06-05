@@ -62,11 +62,11 @@ const Searcher: React.FC<props> = ({ history }) => {
 				</button>
 			</SSearcher>
 			<SSearchSuggestions ref={$searcher_suggestions} id="searcher_suggestions" className="hide_searcher_suggestions">
-				<Link to="some_product">Feminino</Link>
-				<Link to="some_product">Masculino</Link>
-				<Link to="some_product">Shorts</Link>
-				<Link to="some_product">Bikinis</Link>
-				<Link to="some_product">Acessórios</Link>
+				<Link to="/s/some_product">Feminino</Link>
+				<Link to="/s/some_product">Masculino</Link>
+				<Link to="/s/some_product">Shorts</Link>
+				<Link to="/s/some_product">Bikinis</Link>
+				<Link to="/s/some_product">Acessórios</Link>
 			</SSearchSuggestions>
 		</SSearcherContainer>
 	);
