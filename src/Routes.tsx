@@ -29,7 +29,7 @@ const Routes: React.FC = () => {
 					</Fragment>
 				)}
 			/>
-			<Route exact path={["/:category/:value", "/p/:product", "/"]} component={Searcher} />
+			<Route exact path={["/s/:value", "/p/:product", "/"]} component={Searcher} />
 			<Switch>
 				<Route path="/p/:product" component={Product} />
 				<Route path="/checkout" component={Checkout} />
@@ -37,7 +37,7 @@ const Routes: React.FC = () => {
 			<Route
 				path="/"
 				render={(props: RouteComponentProps) =>
-					props.history.location.pathname !== "/checkout" ? (
+					!props.history.location.pathname.includes("/checkout") ? (
 						<Fragment>
 							{sections
 								? sections.map((sectionData, i) => (
@@ -54,6 +54,8 @@ const Routes: React.FC = () => {
 					)
 				}
 			/>
+
+			<Route path="/error-404" render={() => <div>Página não encontrada!</div>} />
 		</Fragment>
 	);
 };

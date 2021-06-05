@@ -31,7 +31,7 @@ const CartItem: React.FC<props> = ({ name, image, price, size, color, quantity }
 					<button type="submit" className="btn_decrease_cart_item_quantity">
 						<MinusIcon />
 					</button>
-					<input type="text" name="quantity" id="inQuantity" defaultValue={"" + quantity} />
+					<input type="text" name="quantity" defaultValue={"" + quantity} />
 					<button type="submit" className="btn_increase_cart_item_quantity">
 						<PlusIcon />
 					</button>

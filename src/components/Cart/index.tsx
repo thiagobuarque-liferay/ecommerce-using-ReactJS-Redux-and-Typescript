@@ -25,7 +25,7 @@ const Cart: React.FC<props> = ({ history }) => {
 
 	const handleClickBtnCheckout = (e: any) => {
 		e.preventDefault();
-		history.push("/checkout");
+		history.push("/checkout/address");
 	};
 
 	useEffect(() => {

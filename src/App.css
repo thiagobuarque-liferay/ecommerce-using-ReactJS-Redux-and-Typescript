@@ -40,3 +40,13 @@ button {
 		max-width: 1300px;
 	}
 }
+
+/* Append classes */
+
+.small_span {
+	font-size: 14px;
+}
+
+.normal_span {
+	font-size: 16px;
+}
