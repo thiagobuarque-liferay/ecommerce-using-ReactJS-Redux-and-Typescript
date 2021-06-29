@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { RouteComponentProps } from "react-router-dom";
+import { useSelector, shallowEqual, useDispatch } from "react-redux";
 
 import { ReactComponent as CartIcon } from "../../media/icons/044-shopping cart.svg";
 import { ReactComponent as NextIcon } from "../../media/icons/cancel-1.svg";
@@ -8,6 +9,8 @@ import CartItem from "./CartItem";
 
 import "./_append_classes.css";
 import { SCart, SCartHeader, SCartBody, SCartFooter } from "./Cart.styles";
+
+import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -18,9 +21,45 @@ const Cart: React.FC<props> = ({ history }) => {
 
 	const [firstLoadComplete, setFirstLoadComplete] = useState(false);
 
+	const cartProducts = useSelector<CartProductsState, CartProductsState["products"]>(
+		(state: CartProductsState) => state.products,
+	);
+
+	const dispatchCart = useDispatch();
+
 	const hideCart = (): void => {
 		$cart.current?.classList.add("hide_cart");
 		document.body.style.overflowY = "scroll";
+	};
+
+	const getCartProduct = (productId: number): CartProduct | null => {
+		let auxProduct = null;
+		cartProducts.forEach((product) => {
+			if (product.productId === productId) auxProduct = product;
+		});
+		return auxProduct;
+	};
+
+	const increaseProductQuantity = (productId: number): void => {
+		let productToIncrease = getCartProduct(productId);
+		if (productToIncrease === null) return;
+
+		let auxAction: DuxCartProductAction = {
+			type: "@cart/INCREASE_PRODUCT_QUANTITY",
+			data: productToIncrease,
+		};
+		dispatchCart(auxAction);
+	};
+
+	const decreaseProductQuantity = (productId: number): void => {
+		let productToIncrease = getCartProduct(productId);
+		if (productToIncrease === null) return;
+
+		let auxAction: DuxCartProductAction = {
+			type: "@cart/DECREASE_PRODUCT_QUANTITY",
+			data: productToIncrease,
+		};
+		dispatchCart(auxAction);
 	};
 
 	const handleClickBtnCheckout = (e: any) => {
@@ -49,51 +88,25 @@ const Cart: React.FC<props> = ({ history }) => {
 					``
 				)}
 				<div ref={$cartBodyContent} id="cart_body_content">
-					<CartItem
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
-					<CartItem
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
-					<CartItem
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
-					<CartItem
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
-					<CartItem
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
+					{cartProducts.map((product, i) => (
+						<CartItem
+							key={i}
+							productId={product.productId}
+							name={product.name}
+							image={product.image}
+							price={product.price}
+							size={product.size}
+							color={product.color}
+							quantity={product.quantity}
+							increaseProductQuantity={increaseProductQuantity}
+							decreaseProductQuantity={decreaseProductQuantity}
+						/>
+					))}
 				</div>
 			</SCartBody>
 			<SCartFooter id="cart_footer">
 				<div id="cart_total_price">
-					<span>TOTAL: R$ 29,99</span>
+					<span>TOTAL: R$ ${cartProducts.reduce((sum, curr) => sum + curr.price * curr.quantity, 0).toFixed(2)}</span>
 				</div>
 				<form action="" method="post">
 					<button type="submit" id="btn_close_order" onClick={handleClickBtnCheckout}>

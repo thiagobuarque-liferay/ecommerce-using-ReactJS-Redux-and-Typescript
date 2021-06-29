@@ -76,7 +76,7 @@ export const SCartItemDetails = styled.div`
 	}
 `;
 
-export const SCartItemQuantityForm = styled.form`
+export const SCartItemQuantityForm = styled.div`
 	margin-top: 8px;
 
 	display: flex;
@@ -88,7 +88,8 @@ export const SCartItemQuantityForm = styled.form`
 		font-weight: 600;
 		color: #313131;
 		border: 1px solid #f1f1f1;
-		padding: 4px 20px;
+		padding: 4px 0;
+		text-align: center;
 		border-radius: 2px;
 		margin: 0 8px;
 	}

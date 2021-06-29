@@ -8,7 +8,7 @@ import { IProductCard } from "../../data";
 const ProductCard: React.FC<IProductCard> = ({ id, name, old_price, new_price, image }) => {
 	return (
 		<SProductCard>
-			<Link to="/p/product">
+			<Link to={`/p/${id}`}>
 				<SCardImage
 					className="product_card__image"
 					style={{
@@ -17,7 +17,7 @@ const ProductCard: React.FC<IProductCard> = ({ id, name, old_price, new_price, i
 				></SCardImage>
 			</Link>
 			<SCardDetailsContainer className="product_card__details_container">
-				<Link to="/p/product">
+				<Link to={`/p/${id}`}>
 					<p>{name}</p>
 				</Link>
 				<div>

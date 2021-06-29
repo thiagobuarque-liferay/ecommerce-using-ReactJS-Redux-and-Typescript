@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { Dispatch, SetStateAction, useRef, useState } from "react";
 
 import {
 	SProductDetails,
@@ -14,28 +14,34 @@ import { ReactComponent as IconAddToCart } from "../../media/icons/004-shopping 
 
 import { IProduct } from "../../data";
 
-const selectSize = (e: { target: any }): void => {
-	const $selectedPrice = document.getElementsByClassName("size_focus")[0];
-
-	$selectedPrice?.classList.remove("size_focus");
-	e.target?.classList.add("size_focus");
-};
-
-const selectColor = (e: { target: any }): void => {
-	const $selectedPrice = document.getElementsByClassName("color_focus")[0];
-
-	$selectedPrice?.classList.remove("color_focus");
-	e.target?.classList.add("color_focus");
-};
-
 interface props {
 	data: IProduct;
+	addToCart: () => void;
+	setCurrentColor: (color: string) => void;
+	setCurrentSize: (size: string) => void;
 }
-const ProductDetails: React.FC<props> = ({ data }) => {
+const ProductDetails: React.FC<props> = ({ data, addToCart, setCurrentColor, setCurrentSize }) => {
 	const $desktopButton = useRef<HTMLDivElement>(null);
 
 	const [firstRender, setFirstRender] = useState(true);
 	const [showDesktopButtons, setShowDesktopButtons] = useState(window.innerWidth <= 520 ? false : true);
+
+	const selectSize = (e: React.MouseEvent<HTMLSpanElement>): void => {
+		const $selectedPrice = document.getElementsByClassName("size_focus")[0];
+
+		$selectedPrice?.classList.remove("size_focus");
+		// e.target?.classList.add("size_focus");
+		e.currentTarget.classList.add("size_focus");
+		setCurrentSize(e.currentTarget.getAttribute("size-name") || "");
+	};
+
+	const selectColor = (e: React.MouseEvent<HTMLSpanElement>): void => {
+		const $selectedPrice = document.getElementsByClassName("color_focus")[0];
+
+		$selectedPrice?.classList.remove("color_focus");
+		e.currentTarget.classList.add("color_focus");
+		setCurrentColor(e.currentTarget.getAttribute("color-name") || "");
+	};
 
 	const handleResize = (): void => {
 		if (window.innerWidth <= 520) {
@@ -59,14 +65,19 @@ const ProductDetails: React.FC<props> = ({ data }) => {
 	return (
 		<SProductDetails>
 			<SProductPrice id="product_price_container">
-				{data.old_price ? <span id="product_old_price">R$ {data.old_price}</span> : ``}
-				<span id="product_new_price">R$ {data.new_price}</span>
+				{data.old_price ? <span id="product_old_price">R$ {data.old_price.toFixed(2)}</span> : ``}
+				<span id="product_new_price">R$ {data.new_price.toFixed(2)}</span>
 			</SProductPrice>
 			<SProductSizes id="product_sizes_container">
 				<span className="product_section_label">Tamanhos disponíveis</span>
 				<div>
 					{data.sizes?.map((size, i) => (
-						<span key={i} className={`product_size${i === 0 ? " size_focus" : ""}`} onClick={selectSize}>
+						<span
+							key={i}
+							className={`product_size${i === 0 ? " size_focus" : ""}`}
+							onClick={selectSize}
+							size-name={size}
+						>
 							{size}
 						</span>
 					))}
@@ -79,15 +90,16 @@ const ProductDetails: React.FC<props> = ({ data }) => {
 						<span
 							key={i}
 							className={`product_color${i === 0 ? " color_focus" : ""}`}
-							style={{ backgroundColor: "" + color }}
+							style={{ backgroundColor: "" + color.hex }}
 							onClick={selectColor}
+							color-name={color.name}
 						></span>
 					))}
 				</div>
 			</SProductColors>
 			{showDesktopButtons ? (
 				<SDesktopButtonsContainer ref={$desktopButton} id="product_desktop_buttons">
-					<SBtnAddToCart type="button" id="btn_add_to_cart">
+					<SBtnAddToCart type="button" id="btn_add_to_cart" onClick={addToCart}>
 						<IconAddToCart />
 						<span>Adicionar ao carrinho</span>
 					</SBtnAddToCart>

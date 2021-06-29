@@ -14,16 +14,13 @@ const ScrollBar: React.FC<props> = ({ parent, contentContainer }) => {
 	const maxMarginTop = useRef(0);
 	const barTranslateTop = useRef(0);
 
-	const handleMouseDown = (e: { clientY: number }): void => {
+	const handleMouseDown = useCallback((e: { clientY: number }): void => {
 		if (!$bar.current || window.innerWidth < 1024) return;
 		if (!$barContainer.current) return;
 
-		const barContainerPadding = +window
-			.getComputedStyle($barContainer.current)
-			.paddingTop.split("px")[0];
+		const barContainerPadding = +window.getComputedStyle($barContainer.current).paddingTop.split("px")[0];
 
-		const barContainerTopPos = $barContainer.current.getBoundingClientRect()
-			.top;
+		const barContainerTopPos = $barContainer.current.getBoundingClientRect().top;
 
 		let posY = e.clientY - barContainerTopPos - barContainerPadding;
 
@@ -38,15 +35,12 @@ const ScrollBar: React.FC<props> = ({ parent, contentContainer }) => {
 
 			newPosY += barTranslateTop.current;
 			if (newPosY < 0) newPosY = 0;
-			else if (newPosY > maxMarginTop.current - barContainerPadding)
-				newPosY = maxMarginTop.current;
+			else if (newPosY > maxMarginTop.current - barContainerPadding) newPosY = maxMarginTop.current;
 
 			barTranslateTop.current = newPosY;
 			$bar.current.style.transform = `translateY(${barTranslateTop.current}px)`;
 			contentContainer.scrollTop =
-				((contentContainer.scrollHeight -
-					contentContainer.getBoundingClientRect().height) *
-					barTranslateTop.current) /
+				((contentContainer.scrollHeight - contentContainer.getBoundingClientRect().height) * barTranslateTop.current) /
 				maxMarginTop.current;
 		};
 
@@ -60,59 +54,36 @@ const ScrollBar: React.FC<props> = ({ parent, contentContainer }) => {
 		window.onmousemove = handleBarMovement;
 		window.onmouseup = removeBarEvents;
 		contentContainer.onscroll = null;
-	};
+	}, []);
 
-	const handleContentContainerScroll = useCallback(
-		(e: any): void => {
-			const netBarPosition =
-				(contentContainer.scrollTop * maxMarginTop.current) /
-				(contentContainer.scrollHeight -
-					contentContainer.getBoundingClientRect().height);
+	const handleContentContainerScroll = useCallback((): void => {
+		const netBarPosition =
+			(contentContainer.scrollTop * maxMarginTop.current) /
+			(contentContainer.scrollHeight - contentContainer.getBoundingClientRect().height);
 
-			if ($bar.current)
-				$bar.current.style.transform = `translateY(${netBarPosition}px)`;
-		},
-		[contentContainer, maxMarginTop, $bar]
-	);
+		if ($bar.current) $bar.current.style.transform = `translateY(${netBarPosition}px)`;
+	}, [contentContainer, maxMarginTop, $bar]);
 
+	if ($bar.current && $barContainer.current) {
+		$bar.current.style.height = `${100 / (contentContainer.scrollHeight / parent.getBoundingClientRect().height)}%`;
+
+		const barContainerPadding = +window.getComputedStyle($barContainer.current).paddingTop.split("px")[0] * 2;
+
+		maxMarginTop.current =
+			parent.getBoundingClientRect().height - $bar.current.getBoundingClientRect().height - barContainerPadding;
+	}
 	useEffect(() => {
-		if ($bar.current && $barContainer.current) {
-			$bar.current.style.height = `${
-				100 /
-				(contentContainer.scrollHeight / parent.getBoundingClientRect().height)
-			}%`;
-
-			const barContainerPadding =
-				+window
-					.getComputedStyle($barContainer.current)
-					.paddingTop.split("px")[0] * 2;
-
-			maxMarginTop.current =
-				parent.getBoundingClientRect().height -
-				$bar.current.getBoundingClientRect().height -
-				barContainerPadding;
-		}
 		if (firstLoad) {
-			if (window.innerWidth >= 1024)
+			if (window.innerWidth >= 1024) {
 				contentContainer.onscroll = handleContentContainerScroll;
+			}
 			setFirstLoad(false);
 		}
-	}, [
-		firstLoad,
-		setFirstLoad,
-		contentContainer,
-		handleContentContainerScroll,
-		$bar,
-		parent,
-	]);
+	}, [firstLoad, setFirstLoad, contentContainer, handleContentContainerScroll]);
 
 	return (
 		<div ref={$barContainer} className="scroll_bar_container">
-			<div
-				ref={$bar}
-				className="scroll_bar"
-				onMouseDown={handleMouseDown}
-			></div>
+			<div ref={$bar} className="scroll_bar" onMouseDown={handleMouseDown}></div>
 		</div>
 	);
 };

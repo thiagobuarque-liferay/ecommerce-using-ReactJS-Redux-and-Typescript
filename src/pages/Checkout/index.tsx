@@ -59,7 +59,8 @@ const Checkout: React.FC<props> = ({ history }) => {
 					Você está comprando:
 				</span>
 				<OrderProducts>
-					<CartItem
+					{/* <CartItem
+						productId={1}
 						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
 						image="bermuda-jeans-12146927_foto1_frontal.jpg"
 						price={29.99}
@@ -68,6 +69,7 @@ const Checkout: React.FC<props> = ({ history }) => {
 						quantity={2}
 					/>
 					<CartItem
+						productId={2}
 						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
 						image="bermuda-jeans-12146927_foto1_frontal.jpg"
 						price={29.99}
@@ -76,13 +78,14 @@ const Checkout: React.FC<props> = ({ history }) => {
 						quantity={2}
 					/>
 					<CartItem
+						productId={3}
 						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
 						image="bermuda-jeans-12146927_foto1_frontal.jpg"
 						price={29.99}
 						size="P"
 						color="PRETO"
 						quantity={2}
-					/>
+					/> */}
 				</OrderProducts>
 			</OrderDetails>
 			<GlobalStyle />
