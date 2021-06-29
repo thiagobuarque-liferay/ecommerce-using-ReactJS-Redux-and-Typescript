@@ -16,10 +16,48 @@ import {
 import CartItem from "../../components/Cart/CartItem";
 import Address from "./Address";
 import Payment from "./Payment";
+import { useDispatch, useSelector } from "react-redux";
+import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
 
 interface props extends RouteComponentProps<any> {}
 
 const Checkout: React.FC<props> = ({ history }) => {
+	const checkoutProducts = useSelector<CartProductsState, CartProductsState["products"]>(
+		(state: CartProductsState) => state.products,
+	);
+
+	const dispatch = useDispatch();
+
+	const getCartProduct = (productId: number): CartProduct | null => {
+		let auxProduct = null;
+		checkoutProducts.forEach((product) => {
+			if (product.productId === productId) auxProduct = product;
+		});
+		return auxProduct;
+	};
+
+	const increaseProductQuantity = (productId: number): void => {
+		let productToIncrease = getCartProduct(productId);
+		if (productToIncrease === null) return;
+
+		let auxAction: DuxCartProductAction = {
+			type: "@cart/INCREASE_PRODUCT_QUANTITY",
+			data: productToIncrease,
+		};
+		dispatch(auxAction);
+	};
+
+	const decreaseProductQuantity = (productId: number): void => {
+		let productToIncrease = getCartProduct(productId);
+		if (productToIncrease === null) return;
+
+		let auxAction: DuxCartProductAction = {
+			type: "@cart/DECREASE_PRODUCT_QUANTITY",
+			data: productToIncrease,
+		};
+		dispatch(auxAction);
+	};
+
 	if (history.location.pathname !== "/checkout/address" && history.location.pathname !== "/checkout/payment") {
 		history.push("/error-404");
 	}
@@ -53,39 +91,28 @@ const Checkout: React.FC<props> = ({ history }) => {
 			<OrderDetails>
 				<div id="order_details_header">
 					<span id="checkout__total_label">Total</span>
-					<span id="checkout__total_value">R$ 59,98</span>
+					<span id="checkout__total_value">
+						R$ {checkoutProducts.reduce((sum, product) => sum + product.price * product.quantity, 0).toFixed(2)}
+					</span>
 				</div>
 				<span className="normal_span" id="buying_message">
 					Você está comprando:
 				</span>
 				<OrderProducts>
-					{/* <CartItem
-						productId={1}
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
-					<CartItem
-						productId={2}
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/>
-					<CartItem
-						productId={3}
-						name="Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui"
-						image="bermuda-jeans-12146927_foto1_frontal.jpg"
-						price={29.99}
-						size="P"
-						color="PRETO"
-						quantity={2}
-					/> */}
+					{checkoutProducts.map((product, i) => (
+						<CartItem
+							key={i}
+							productId={product.productId}
+							name={product.name}
+							image={product.image}
+							price={product.price}
+							size={product.size}
+							color={product.color}
+							quantity={product.quantity}
+							increaseProductQuantity={increaseProductQuantity}
+							decreaseProductQuantity={decreaseProductQuantity}
+						/>
+					))}
 				</OrderProducts>
 			</OrderDetails>
 			<GlobalStyle />

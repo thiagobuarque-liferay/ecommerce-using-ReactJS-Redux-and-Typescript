@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { RouteComponentProps } from "react-router-dom";
-import { useSelector, shallowEqual, useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 
 import { ReactComponent as CartIcon } from "../../media/icons/044-shopping cart.svg";
 import { ReactComponent as NextIcon } from "../../media/icons/cancel-1.svg";
