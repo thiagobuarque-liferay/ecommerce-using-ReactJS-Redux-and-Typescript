@@ -12,7 +12,7 @@ import { fetchProduct } from "../../data";
 import { IProduct } from "../../data";
 import { useDispatch } from "react-redux";
 import { DuxCartProductAction } from "../../redux/cartReducer";
-import { RouteComponentProps } from "react-router-dom";
+import { Route, RouteComponentProps } from "react-router-dom";
 
 interface ProductProps extends RouteComponentProps<any> {}
 
@@ -68,10 +68,11 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 		}
 	});
 
-	if (!product || Number(match.params.productId) !== product.id) {
-		let productId = Number(match.params.productId);
+	if (!product || match.params.productName.toLowerCase() !== product.name.toLowerCase()) {
+		let productName = match.params.productName.toString();
+		console.log(productName);
 		setTimeout(() => {
-			setProduct(fetchProduct(productId));
+			setProduct(fetchProduct(productName));
 		}, 1000);
 		currentColor.current = "";
 		currentSize.current = "";
@@ -92,12 +93,19 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 			)}
 			<h4 id="product_name">{product.name}</h4>
 			<ProductImages images={product.images} />
-			<ProductDetails
-				data={product}
-				addToCart={addToCart}
-				setCurrentColor={setCurrentColor}
-				setCurrentSize={setCurrentSize}
+			<Route
+				path="/p/:productName"
+				render={(props: RouteComponentProps) => (
+					<ProductDetails
+						data={product}
+						addToCart={addToCart}
+						setCurrentColor={setCurrentColor}
+						setCurrentSize={setCurrentSize}
+						{...props}
+					/>
+				)}
 			/>
+
 			<SProductDescription id="product_description_container">
 				<button type="button" onClick={() => $description.current?.classList.toggle("show_description")}>
 					<span>Ver detalhes do produto</span>

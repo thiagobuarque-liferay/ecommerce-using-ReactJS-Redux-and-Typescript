@@ -52,7 +52,7 @@ const PRODUCTS: IProduct[] = [
 	},
 	{
 		id: 1,
-		name: `Blusa Moletom Zíper - Cinza Mescla Claro`,
+		name: `Blusa Moletom Zíper`,
 		description: "Blusa 100% algodão, perfeita para usar",
 		old_price: 79.9,
 		new_price: 71.9,
@@ -66,6 +66,10 @@ const PRODUCTS: IProduct[] = [
 			{
 				hex: "#c2c2c2",
 				name: "Cinza",
+			},
+			{
+				hex: "#000",
+				name: "Preto",
 			},
 		],
 	},
@@ -109,33 +113,14 @@ const PRODUCTS: IProduct[] = [
 	},
 ];
 
-export function fetchProduct(productId: number): IProduct | null {
+export function fetchProduct(productName: string): IProduct | null {
 	let auxProduct = null;
 	PRODUCTS.forEach((product) => {
-		if (product.id === productId) auxProduct = product;
+		console.log(`Product2: ${product.name.toLowerCase()} - ${productName}`);
+		if (product.name.toLowerCase() === productName) auxProduct = product;
 	});
 
 	return auxProduct;
-	// let id = Math.floor(Math.random() * 1000);
-	// return {
-	// 	id: id,
-	// 	name: `Bermuda feminina preta e mais alguma coisa para eu testa o negocio aqui${id}`,
-	// 	description: "Bermuda 100% algodão, perfeita para usar",
-	// 	old_price: 49.99,
-	// 	new_price: 29.99,
-	// 	images: [
-	// 		"bermuda-jeans-12146927_foto1_frontal.jpg",
-	// 		"bermuda-jeans-12146927_foto2_costas.jpg",
-	// 		"bermuda-jeans-12146927_foto3_lateral.jpg",
-	// 	],
-	// 	sizes: ["P", "M"],
-	// 	colors: [
-	// 		{
-	// 			hex: "#000",
-	// 			name: "preto",
-	// 		},
-	// 	],
-	// };
 }
 
 export function fetchData(): ISectionData[] {

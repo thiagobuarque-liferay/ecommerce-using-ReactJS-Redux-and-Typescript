@@ -31,7 +31,7 @@ const Routes: React.FC = () => {
 			/>
 			<Route exact path={["/s/:value", "/p/:product", "/"]} component={Searcher} />
 			<Switch>
-				<Route path="/p/:productId" component={Product} />
+				<Route path="/p/:productName" component={Product} />
 				<Route path="/checkout" component={Checkout} />
 				<Route path="/error-404" render={() => <div>Página não encontrada!</div>} />
 			</Switch>

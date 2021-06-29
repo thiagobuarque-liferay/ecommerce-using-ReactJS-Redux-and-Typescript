@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { RouteComponentProps } from "react-router-dom";
 
 import {
 	SProductDetails,
@@ -14,13 +15,13 @@ import { ReactComponent as IconAddToCart } from "../../media/icons/004-shopping 
 
 import { IProduct } from "../../data";
 
-interface props {
+interface props extends RouteComponentProps<any> {
 	data: IProduct;
 	addToCart: () => void;
 	setCurrentColor: (color: string) => void;
 	setCurrentSize: (size: string) => void;
 }
-const ProductDetails: React.FC<props> = ({ data, addToCart, setCurrentColor, setCurrentSize }) => {
+const ProductDetails: React.FC<props> = ({ history, data, addToCart, setCurrentColor, setCurrentSize }) => {
 	const $desktopButton = useRef<HTMLDivElement>(null);
 
 	const [firstRender, setFirstRender] = useState(true);
@@ -30,7 +31,6 @@ const ProductDetails: React.FC<props> = ({ data, addToCart, setCurrentColor, set
 		const $selectedPrice = document.getElementsByClassName("size_focus")[0];
 
 		$selectedPrice?.classList.remove("size_focus");
-		// e.target?.classList.add("size_focus");
 		e.currentTarget.classList.add("size_focus");
 		setCurrentSize(e.currentTarget.getAttribute("size-name") || "");
 	};
@@ -53,6 +53,11 @@ const ProductDetails: React.FC<props> = ({ data, addToCart, setCurrentColor, set
 
 	const handleCalculateShipping = (e: any): void => {
 		e.preventDefault();
+	};
+
+	const buyProduct = () => {
+		addToCart();
+		history.push("/checkout/address");
 	};
 
 	useState(() => {
@@ -103,7 +108,7 @@ const ProductDetails: React.FC<props> = ({ data, addToCart, setCurrentColor, set
 						<IconAddToCart />
 						<span>Adicionar ao carrinho</span>
 					</SBtnAddToCart>
-					<SBtnBuy type="button" id="btn_buy">
+					<SBtnBuy type="button" id="btn_buy" onClick={buyProduct}>
 						Comprar
 					</SBtnBuy>
 				</SDesktopButtonsContainer>
