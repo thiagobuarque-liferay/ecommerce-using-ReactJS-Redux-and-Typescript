@@ -116,7 +116,6 @@ const PRODUCTS: IProduct[] = [
 export function fetchProduct(productName: string): IProduct | null {
 	let auxProduct = null;
 	PRODUCTS.forEach((product) => {
-		console.log(`Product2: ${product.name.toLowerCase()} - ${productName}`);
 		if (product.name.toLowerCase() === productName) auxProduct = product;
 	});
 

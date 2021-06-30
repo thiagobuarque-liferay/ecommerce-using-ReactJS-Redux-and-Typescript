@@ -14,6 +14,7 @@ import {
 import { ReactComponent as IconAddToCart } from "../../media/icons/004-shopping cart.svg";
 
 import { IProduct } from "../../data";
+import { convertToReal } from "../../utils";
 
 interface props extends RouteComponentProps<any> {
 	data: IProduct;
@@ -70,8 +71,8 @@ const ProductDetails: React.FC<props> = ({ history, data, addToCart, setCurrentC
 	return (
 		<SProductDetails>
 			<SProductPrice id="product_price_container">
-				{data.old_price ? <span id="product_old_price">R$ {data.old_price.toFixed(2)}</span> : ``}
-				<span id="product_new_price">R$ {data.new_price.toFixed(2)}</span>
+				{data.old_price ? <span id="product_old_price">{convertToReal.format(data.old_price)}</span> : ``}
+				<span id="product_new_price">{convertToReal.format(data.new_price)}</span>
 			</SProductPrice>
 			<SProductSizes id="product_sizes_container">
 				<span className="product_section_label">Tamanhos disponíveis</span>

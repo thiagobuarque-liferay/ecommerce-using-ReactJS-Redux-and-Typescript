@@ -1,4 +1,4 @@
-.exit_main_animation {
+.component_exit_animation {
 	animation-name: kf_exit_main_animation;
 	animation-duration: var(--animations-duration);
 	animation-fill-mode: forwards;

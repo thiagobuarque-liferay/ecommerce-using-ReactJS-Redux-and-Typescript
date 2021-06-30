@@ -8,14 +8,15 @@ import ScrollBar from "../ScrollBar";
 import CartItem from "./CartItem";
 
 import "./_append_classes.css";
-import { SCart, SCartHeader, SCartBody, SCartFooter } from "./Cart.styles";
+import { SCartContainer, SCart, SCartHeader, SCartBody, SCartFooter } from "./Cart.styles";
 
 import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
+import { convertToReal } from "../../utils";
 
 interface props extends RouteComponentProps<any> {}
 
 const Cart: React.FC<props> = ({ history }) => {
-	const $cart = useRef<HTMLDivElement>(null);
+	const $cartContainer = useRef<HTMLDivElement>(null);
 	const $cartBody = useRef<HTMLDivElement>(null);
 	const $cartBodyContent = useRef<HTMLDivElement>(null);
 
@@ -28,7 +29,7 @@ const Cart: React.FC<props> = ({ history }) => {
 	const dispatchCart = useDispatch();
 
 	const hideCart = (): void => {
-		$cart.current?.classList.add("hide_cart");
+		$cartContainer.current?.classList.add("hide_cart");
 		document.body.style.overflowY = "scroll";
 	};
 
@@ -64,57 +65,69 @@ const Cart: React.FC<props> = ({ history }) => {
 
 	const handleClickBtnCheckout = (e: any) => {
 		e.preventDefault();
-		history.push("/checkout/address");
+		window.location.href = "/checkout/address";
 	};
 
 	useEffect(() => {
 		if (!firstLoadComplete) setFirstLoadComplete(true);
 	}, [firstLoadComplete, setFirstLoadComplete]);
 
-	return (
-		<SCart ref={$cart} className="hide_cart" id="cart">
-			<SCartHeader id="cart_header">
-				<button type="button" id="btn_close_cart" onClick={hideCart}>
-					<NextIcon id="cart__close_icon" />
-				</button>
+	let all_products_total = convertToReal.format(
+		cartProducts.reduce((sum, curr) => sum + curr.price * curr.quantity, 0),
+	);
 
-				<CartIcon id="cart__cart_icon" />
-				<span>Carrinho</span>
-			</SCartHeader>
-			<SCartBody ref={$cartBody} id="cart_body">
-				{firstLoadComplete && $cartBody.current && $cartBodyContent.current ? (
-					<ScrollBar parent={$cartBody.current} contentContainer={$cartBodyContent.current} />
-				) : (
-					``
-				)}
-				<div ref={$cartBodyContent} id="cart_body_content">
-					{cartProducts.map((product, i) => (
-						<CartItem
-							key={i}
-							productId={product.productId}
-							name={product.name}
-							image={product.image}
-							price={product.price}
-							size={product.size}
-							color={product.color}
-							quantity={product.quantity}
-							increaseProductQuantity={increaseProductQuantity}
-							decreaseProductQuantity={decreaseProductQuantity}
-						/>
-					))}
-				</div>
-			</SCartBody>
-			<SCartFooter id="cart_footer">
-				<div id="cart_total_price">
-					<span>TOTAL: R$ ${cartProducts.reduce((sum, curr) => sum + curr.price * curr.quantity, 0).toFixed(2)}</span>
-				</div>
-				<form action="" method="post">
-					<button type="submit" id="btn_close_order" onClick={handleClickBtnCheckout}>
-						FECHAR PEDIDO
+	return (
+		<SCartContainer ref={$cartContainer} className="hide_cart" id="cart_container">
+			<SCart id="cart">
+				<SCartHeader id="cart_header">
+					<button type="button" id="btn_close_cart" onClick={hideCart}>
+						<NextIcon id="cart__close_icon" />
 					</button>
-				</form>
-			</SCartFooter>
-		</SCart>
+
+					<CartIcon id="cart__cart_icon" />
+					<span>Carrinho</span>
+				</SCartHeader>
+				<SCartBody ref={$cartBody} id="cart_body">
+					{firstLoadComplete && $cartBody.current && $cartBodyContent.current ? (
+						<ScrollBar parent={$cartBody.current} contentContainer={$cartBodyContent.current} />
+					) : (
+						``
+					)}
+					{cartProducts.length === 0 ? <h4 id="empty_cart_message">Seu carrinho está vazio</h4> : ``}
+					<div ref={$cartBodyContent} id="cart_body_content">
+						{cartProducts.map((product, i) => (
+							<CartItem
+								key={i}
+								productId={product.productId}
+								name={product.name}
+								image={product.image}
+								price={product.price}
+								size={product.size}
+								color={product.color}
+								quantity={product.quantity}
+								increaseProductQuantity={increaseProductQuantity}
+								decreaseProductQuantity={decreaseProductQuantity}
+							/>
+						))}
+					</div>
+				</SCartBody>
+				<SCartFooter id="cart_footer">
+					<div id="cart_total_price">
+						<span>TOTAL: {all_products_total}</span>
+					</div>
+					<form action="" method="post">
+						<button
+							type="submit"
+							id="btn_close_order"
+							onClick={handleClickBtnCheckout}
+							disabled={cartProducts.length >= 1 ? false : true}
+						>
+							FECHAR PEDIDO
+						</button>
+					</form>
+				</SCartFooter>
+			</SCart>
+		</SCartContainer>
 	);
 };
 

@@ -3,11 +3,17 @@ import { SHeader, SNavCartContainer, SNavContent } from "./Header.styles";
 
 import { ReactComponent as Cart } from "../../media/icons/044-shopping cart.svg";
 import logo from "../../media/clothing_store_logo.png";
+import { useSelector } from "react-redux";
+import { CartProductsState } from "../../redux/cartReducer";
 
 interface props {}
 const Header: React.FC<props> = () => {
+	const cartProducts = useSelector<CartProductsState, CartProductsState["products"]>(
+		(state: CartProductsState) => state.products,
+	);
+
 	const openCart = (): void => {
-		const $cart = document.getElementById("cart");
+		const $cart = document.getElementById("cart_container");
 		$cart?.classList.remove("hide_cart");
 		document.body.style.overflowY = "hidden";
 	};
@@ -21,7 +27,7 @@ const Header: React.FC<props> = () => {
 
 				<SNavCartContainer id="nav__cart_container" onClick={openCart}>
 					<Cart className="icon" />
-					<div>2</div>
+					<div>{cartProducts.length}</div>
 				</SNavCartContainer>
 			</SNavContent>
 		</SHeader>

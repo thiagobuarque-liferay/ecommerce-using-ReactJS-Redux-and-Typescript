@@ -9,9 +9,7 @@ import Cart from "./components/Cart";
 
 import Checkout from "./pages/Checkout";
 
-import { fetchData } from "./data";
-
-import { ISectionData } from "./data";
+import { fetchData, ISectionData } from "./data";
 
 const Routes: React.FC = () => {
 	const [sections, setSections] = useState([] as ISectionData[]);
@@ -29,17 +27,17 @@ const Routes: React.FC = () => {
 					</Fragment>
 				)}
 			/>
-			<Route exact path={["/s/:value", "/p/:product", "/"]} component={Searcher} />
+			<Route exact path={["/s/:value", "/p/:productName", "/"]} component={Searcher} />
+			<Route path={["/p/:productName", "/"]} component={Product} />
 			<Switch>
-				<Route path="/p/:productName" component={Product} />
 				<Route path="/checkout" component={Checkout} />
 				<Route path="/error-404" render={() => <div>Página não encontrada!</div>} />
 			</Switch>
 			<Route
 				path="/"
-				render={(props: RouteComponentProps) =>
-					!props.history.location.pathname.includes("/checkout") &&
-					!props.history.location.pathname.includes("/error") ? (
+				render={(props: RouteComponentProps) => {
+					return !props.history.location.pathname.includes("/checkout") &&
+						!props.history.location.pathname.includes("/error") ? (
 						<Fragment>
 							{sections
 								? sections.map((sectionData, i) => (
@@ -53,8 +51,8 @@ const Routes: React.FC = () => {
 						</Fragment>
 					) : (
 						``
-					)
-				}
+					);
+				}}
 			/>
 		</Fragment>
 	);

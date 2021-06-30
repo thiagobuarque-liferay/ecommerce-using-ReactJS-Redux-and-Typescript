@@ -5,7 +5,8 @@ export const SProduct = styled.div`
 
 	width: 100vw;
 	max-width: 520px;
-	min-height: 500px;
+	//height: 500px;
+	min-height: 100%;
 	padding: 0 10px;
 
 	margin: 0 auto;
@@ -32,6 +33,7 @@ export const SProduct = styled.div`
 
 	@media screen and (min-width: 1024px) {
 		margin: 15px auto 0 auto;
+		min-height: 750px;
 	}
 
 	button#mobile_btn_add_to_cart {

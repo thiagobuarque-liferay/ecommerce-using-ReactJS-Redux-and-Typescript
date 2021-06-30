@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { RouteComponentProps, Route, Switch } from "react-router-dom";
 
 import { ReactComponent as DeliveryIcon } from "../../media/icons/003-delivery.svg";
@@ -11,6 +11,7 @@ import {
 	OrderDetails,
 	OrderProducts,
 	GlobalStyle,
+	ContainerEmptyCarMessage,
 } from "./checkout.styles";
 
 import CartItem from "../../components/Cart/CartItem";
@@ -18,6 +19,7 @@ import Address from "./Address";
 import Payment from "./Payment";
 import { useDispatch, useSelector } from "react-redux";
 import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
+import { convertToReal } from "../../utils";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -25,6 +27,8 @@ const Checkout: React.FC<props> = ({ history }) => {
 	const checkoutProducts = useSelector<CartProductsState, CartProductsState["products"]>(
 		(state: CartProductsState) => state.products,
 	);
+
+	const [orderFinished, setOrderFinished] = useState(false);
 
 	const dispatch = useDispatch();
 
@@ -34,6 +38,15 @@ const Checkout: React.FC<props> = ({ history }) => {
 			if (product.productId === productId) auxProduct = product;
 		});
 		return auxProduct;
+	};
+
+	const finishOrder = () => {
+		let action: DuxCartProductAction = {
+			type: "@cart/CLEAR_CART",
+		};
+		setOrderFinished(true);
+		dispatch(action);
+		window.location.href = "/";
 	};
 
 	const increaseProductQuantity = (productId: number): void => {
@@ -62,6 +75,22 @@ const Checkout: React.FC<props> = ({ history }) => {
 		history.push("/error-404");
 	}
 
+	if (checkoutProducts.length === 0 && !orderFinished) {
+		setTimeout(() => (window.location.href = "/"), 3500);
+		return (
+			<ContainerEmptyCarMessage>
+				<h2>
+					Seu carrinho está vazio, adicione alguns itens antes de vir para esta página. Você será redirecionado(a) para
+					a página inicial.
+				</h2>
+			</ContainerEmptyCarMessage>
+		);
+	}
+
+	let total_order = convertToReal.format(
+		checkoutProducts.reduce((sum, product) => sum + product.price * product.quantity, 0),
+	);
+
 	return (
 		<CheckoutContainer className="container" id="checkout_page_container">
 			<CheckoutHeader>
@@ -85,15 +114,16 @@ const Checkout: React.FC<props> = ({ history }) => {
 			</CheckoutHeader>
 			<Switch>
 				<Route path="/checkout/address" render={Address} />
-				<Route path="/checkout/payment" render={Payment} />
+				<Route
+					path="/checkout/payment"
+					render={(props: RouteComponentProps) => <Payment {...props} finishOrder={finishOrder}></Payment>}
+				/>
 			</Switch>
 
 			<OrderDetails>
 				<div id="order_details_header">
 					<span id="checkout__total_label">Total</span>
-					<span id="checkout__total_value">
-						R$ {checkoutProducts.reduce((sum, product) => sum + product.price * product.quantity, 0).toFixed(2)}
-					</span>
+					<span id="checkout__total_value">{total_order}</span>
 				</div>
 				<span className="normal_span" id="buying_message">
 					Você está comprando:

@@ -13,17 +13,23 @@ import { IProduct } from "../../data";
 import { useDispatch } from "react-redux";
 import { DuxCartProductAction } from "../../redux/cartReducer";
 import { Route, RouteComponentProps } from "react-router-dom";
+import LoadingContainer from "../LoadingContainer";
+import { scrollPageToTop } from "../../App";
 
 interface ProductProps extends RouteComponentProps<any> {}
 
-const Product: React.FC<ProductProps> = ({ match }) => {
+const Product: React.FC<ProductProps> = ({ history, match }) => {
 	const $description = useRef<HTMLDivElement>(null);
 	const $mobileBtnAddToCart = useRef<HTMLButtonElement>(null);
-	const firstLoad = useRef(true);
+	const firstRender = useRef(true);
 
 	const [product, setProduct] = useState<IProduct | null>(null);
 
 	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520 ? true : false);
+
+	const $productContainer = useRef<HTMLDivElement>(null);
+
+	const [unloadComponent, setUnloadComponent] = useState(false);
 
 	const currentColor = useRef<string>("");
 	const currentSize = useRef<string>("");
@@ -62,28 +68,49 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 	};
 
 	useEffect(() => {
-		if (firstLoad.current) {
-			firstLoad.current = false;
-			window.addEventListener("resize", handleResize);
+		if (firstRender.current) {
+			firstRender.current = false;
+			window.onresize = handleResize;
+			// window.addEventListener("resize", handleResize);
 		}
 	});
 
-	if (!product || match.params.productName.toLowerCase() !== product.name.toLowerCase()) {
-		let productName = match.params.productName.toString();
-		console.log(productName);
+	if (!match.params.productName && !firstRender.current && !unloadComponent && $productContainer.current != null) {
+		$productContainer.current.classList.add("component_exit_animation");
 		setTimeout(() => {
-			setProduct(fetchProduct(productName));
+			setUnloadComponent(true);
+			firstRender.current = true;
+		}, 600);
+	} else if (!match.params.productName && (unloadComponent || !unloadComponent)) {
+		return null;
+	}
+
+	if (match.params.productName !== undefined && unloadComponent) setUnloadComponent(false);
+
+	if (
+		!product ||
+		(match.params.productName !== undefined &&
+			match.params.productName.toLowerCase().replaceAll("_", " ") !== product.name.toLowerCase())
+	) {
+		let productName = match.params.productName.toLowerCase();
+		scrollPageToTop();
+		setTimeout(() => {
+			setProduct(fetchProduct(productName.replaceAll("_", " ")));
 		}, 1000);
 		currentColor.current = "";
 		currentSize.current = "";
-		return <SProduct>Loading...</SProduct>;
+		return (
+			<SProduct>
+				<LoadingContainer />
+			</SProduct>
+		);
 	} else if (product && currentColor.current === "" && currentSize.current === "") {
 		setCurrentColor(product.colors[0].name);
 		setCurrentSize(product.sizes[0]);
 	}
 
 	return (
-		<SProduct>
+		<SProduct ref={$productContainer}>
 			{showAddToCartMobile ? (
 				<button ref={$mobileBtnAddToCart} onClick={addToCart} id="mobile_btn_add_to_cart" type="button">
 					ADICIONAR AO CARRINHO

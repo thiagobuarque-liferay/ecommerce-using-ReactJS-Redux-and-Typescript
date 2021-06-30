@@ -1,17 +1,29 @@
 import styled from "styled-components";
 
-export const SCart = styled.div`
+export const SCartContainer = styled.div`
 	width: 100vw;
-	max-width: 600px;
 	height: 100%;
 
 	position: fixed;
 	right: 0;
 	top: 0;
 
-	transition: margin 0.3s ease-in;
+	transition: background 0.3s ease-in;
 
 	z-index: 5;
+
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	background-color: rgba(0, 0, 0, 0.2);
+`;
+
+export const SCart = styled.div`
+	width: 100vw;
+	max-width: 600px;
+	height: 100%;
+
+	transition: margin 0.3s ease-in;
 
 	background-color: #fff;
 
@@ -86,6 +98,10 @@ export const SCartBody = styled.div`
 
 	@media screen and (min-width: 1024px) {
 		max-width: 400px;
+	}
+
+	h4#empty_cart_message {
+		text-align: center;
 	}
 
 	div#cart_body_content {

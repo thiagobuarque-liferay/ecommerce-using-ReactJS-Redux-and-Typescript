@@ -88,6 +88,8 @@ export const CheckoutHeaderDot = styled.div`
 		width: 50px;
 		height: 50px;
 
+		transition: background 0.2s ease-in;
+
 		margin-top: 5px;
 
 		display: flex;
@@ -302,4 +304,20 @@ export const OrderDetails = styled.div`
 
 export const OrderProducts = styled.div`
 	padding-top: 15px;
+`;
+
+export const ContainerEmptyCarMessage = styled.div`
+	width: 100%;
+
+	h2 {
+		max-width: 90%;
+
+		@media screen and (min-width: 1024px) {
+			max-width: 70%;
+		}
+
+		font-size: 20px;
+		text-align: center;
+		margin: 24px auto;
+	}
 `;

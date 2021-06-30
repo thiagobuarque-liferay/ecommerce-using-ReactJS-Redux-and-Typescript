@@ -1,12 +1,12 @@
 import React from "react";
 
-import { RouteComponentProps } from "react-router-dom";
-
 import { LeftContainer, FormPayment } from "./checkout.styles";
 
-interface props extends RouteComponentProps<any> {}
+interface props {
+	finishOrder: () => void;
+}
 
-const Payment: React.FC<props> = ({ history }) => {
+const Payment: React.FC<props> = ({ finishOrder }) => {
 	return (
 		<LeftContainer id="payment_container">
 			<span className="instruction_message">Agora o pagamento.</span>
@@ -59,13 +59,7 @@ const Payment: React.FC<props> = ({ history }) => {
 			<span className="required_items_message">
 				<span className="required_item">*</span> Obrigatório
 			</span>
-			<button
-				className="left_container_next_button"
-				onClick={(e) => {
-					e.preventDefault();
-					history.push("/checkout/payment");
-				}}
-			>
+			<button className="left_container_next_button" onClick={finishOrder}>
 				Confirmar pedido
 			</button>
 		</LeftContainer>

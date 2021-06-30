@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from "react";
 
 import { ReactComponent as MinusIcon } from "../../media/icons/minus.svg";
 import { ReactComponent as PlusIcon } from "../../media/icons/plus.svg";
+import { convertToReal } from "../../utils";
 import { SCartItem, SCartItemQuantityForm, SCartItemDetails, SCartItemData } from "./CartItem.styles";
 
 interface props {
@@ -51,7 +52,7 @@ const CartItem: React.FC<props> = ({
 			</div>
 			<SCartItemData className="cart_item_data">
 				<p className="cart_item_name">{name}</p>
-				<span className="cart_item_price">R$ {price.toFixed(2)}</span>
+				<span className="cart_item_price">{convertToReal.format(price)}</span>
 				<SCartItemDetails className="cart_item_details">
 					<span className="cart_item_details__size">TAMANHO: {size}</span>
 					<span className="cart_item_details__color">COR: {color}</span>

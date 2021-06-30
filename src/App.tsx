@@ -11,7 +11,12 @@ import "./_variables.css";
 import "./index.css";
 import "./App.css";
 
+export const scrollPageToTop = () => {
+	document.getElementsByTagName("html")[0].scrollTop = 0;
+};
+
 const App: React.FC = () => {
+	console.log("update");
 	return (
 		<Router>
 			<div className="App">

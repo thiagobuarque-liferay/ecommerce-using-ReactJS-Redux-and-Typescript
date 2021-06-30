@@ -17,7 +17,7 @@ const Main: React.FC<props> = ({ history }) => {
 	});
 
 	if (history.location.pathname !== "/" && !firstRender.current && !unloadComponent && $main.current != null) {
-		$main.current.classList.add("exit_main_animation");
+		$main.current.classList.add("component_exit_animation");
 		setTimeout(() => {
 			setUnloadComponent(true);
 		}, 600);
