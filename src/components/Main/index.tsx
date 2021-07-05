@@ -17,19 +17,18 @@ const Main: React.FC<props> = ({ history }) => {
 	});
 
 	if (history.location.pathname !== "/" && !firstRender.current && !unloadComponent && $main.current != null) {
-		$main.current.classList.add("component_exit_animation");
+		$main.current.classList.add("main_exit_animation");
 		setTimeout(() => {
 			setUnloadComponent(true);
-		}, 600);
+		}, 1000);
 	} else if (history.location.pathname !== "/") return null;
 	return (
 		<SMain
-			className="container"
 			ref={$main}
 			onClick={() => history.push("/s/colecao verao")}
-			style={{
-				height: `${window.innerHeight < 720 ? 0.9 * window.innerHeight : 0.85 * window.innerHeight}px`,
-			}}
+			// style={{
+			// 	height: `${window.innerHeight < 720 ? 0.9 * window.innerHeight : 0.85 * window.innerHeight}px`,
+			// }}
 		>
 			<SMainContent id="main-content">
 				<p id="main_text">O VERÃO CHEGOU!</p>

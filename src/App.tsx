@@ -12,7 +12,8 @@ import "./index.css";
 import "./App.css";
 
 export const scrollPageToTop = () => {
-	document.getElementsByTagName("html")[0].scrollTop = 0;
+	document.getElementsByTagName("html")[0].scrollTo(0, 0);
+	window.scrollTo(0, 0);
 };
 
 const App: React.FC = () => {

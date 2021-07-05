@@ -70,18 +70,18 @@ const Product: React.FC<ProductProps> = ({ history, match }) => {
 	useEffect(() => {
 		if (firstRender.current) {
 			firstRender.current = false;
-			window.onresize = handleResize;
-			// window.addEventListener("resize", handleResize);
+			if (!window.onresize) window.onresize = handleResize;
 		}
-	});
+	}, [product]);
 
 	if (!match.params.productName && !firstRender.current && !unloadComponent && $productContainer.current != null) {
-		$productContainer.current.classList.add("component_exit_animation");
+		$productContainer.current.classList.add("product_exit_animation");
 		setTimeout(() => {
 			setUnloadComponent(true);
 			firstRender.current = true;
-		}, 600);
+		}, 1000);
 	} else if (!match.params.productName && (unloadComponent || !unloadComponent)) {
+		if (product) setProduct(null);
 		return null;
 	}
 
@@ -92,15 +92,20 @@ const Product: React.FC<ProductProps> = ({ history, match }) => {
 		(match.params.productName !== undefined &&
 			match.params.productName.toLowerCase().replaceAll("_", " ") !== product.name.toLowerCase())
 	) {
-		let productName = match.params.productName.toLowerCase();
-		scrollPageToTop();
+		let productName = match.params.productName.toLowerCase().replaceAll("_", " ");
+
+		// In case it's firefox the scroll event needs to have a large delay to run. This is because firefox
+		// cancel scroll event/animation if html scroll height changes at the same time
+		// @ts-ignore
+		if (typeof InstallTrigger !== "undefined") setTimeout(scrollPageToTop, 1000);
+		else setTimeout(scrollPageToTop, 500);
 		setTimeout(() => {
-			setProduct(fetchProduct(productName.replaceAll("_", " ")));
+			setProduct(fetchProduct(productName));
 		}, 1000);
 		currentColor.current = "";
 		currentSize.current = "";
 		return (
-			<SProduct>
+			<SProduct style={{ height: "100%" }}>
 				<LoadingContainer />
 			</SProduct>
 		);
@@ -121,7 +126,7 @@ const Product: React.FC<ProductProps> = ({ history, match }) => {
 			<h4 id="product_name">{product.name}</h4>
 			<ProductImages images={product.images} />
 			<Route
-				path="/p/:productName"
+				path="/"
 				render={(props: RouteComponentProps) => (
 					<ProductDetails
 						data={product}

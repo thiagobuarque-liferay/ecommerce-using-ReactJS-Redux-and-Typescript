@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import styled from "styled-components";
+import { scrollPageToTop } from "../App";
 import { ReactComponent as LoadingSVG } from "../media/_loading.svg";
 
 const SLoadingContainer = styled.div`
@@ -8,6 +10,10 @@ const SLoadingContainer = styled.div`
 
 	width: 100%;
 	height: 100%;
+
+	z-index: 10;
+
+	background: rgba(250, 250, 250, 0.3);
 
 	display: flex;
 	align-items: center;

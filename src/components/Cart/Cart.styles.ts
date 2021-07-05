@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const SCartContainer = styled.div`
-	width: 100vw;
+	width: 100%;
 	height: 100%;
 
 	position: fixed;
@@ -27,17 +27,21 @@ export const SCart = styled.div`
 
 	background-color: #fff;
 
+	z-index: 5;
+
 	display: grid;
 	grid-template-rows: 8vh 1fr 20vh;
 
 	@media screen and (min-width: 1024px) {
 		max-width: 400px;
 	}
+	@media screen and (min-width: 1600px) {
+		max-width: 500px;
+	}
 `;
 
 export const SCartHeader = styled.div`
-	width: 100vw;
-	max-width: 600px;
+	width: 100%;
 	height: 8vh;
 	background: var(--highlight-color);
 
@@ -46,10 +50,6 @@ export const SCartHeader = styled.div`
 	justify-content: center;
 
 	position: relative;
-
-	@media screen and (min-width: 1024px) {
-		max-width: 400px;
-	}
 
 	svg#cart__cart_icon {
 		width: 28px;
@@ -87,18 +87,13 @@ export const SCartHeader = styled.div`
 `;
 
 export const SCartBody = styled.div`
-	width: 100vw;
+	width: 100%;
 	height: 100%;
-	max-width: 600px;
 
 	position: relative;
 	padding: 15px;
 
 	overflow: hidden;
-
-	@media screen and (min-width: 1024px) {
-		max-width: 400px;
-	}
 
 	h4#empty_cart_message {
 		text-align: center;
@@ -117,12 +112,7 @@ export const SCartBody = styled.div`
 `;
 
 export const SCartFooter = styled.div`
-	width: 100vw;
-	max-width: 600px;
-
-	@media screen and (min-width: 1024px) {
-		max-width: 400px;
-	}
+	width: 100%;
 
 	div#cart_total_price {
 		background: #e3e3e3;

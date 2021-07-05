@@ -11,7 +11,9 @@ export const SProduct = styled.div`
 
 	margin: 0 auto;
 
-	overflow-x: hidden;
+	overflow: hidden;
+
+	transition: all var(--transition-duration) ease-in-out;
 
 	@media screen and (min-width: 800px) {
 		display: grid;

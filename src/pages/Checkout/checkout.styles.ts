@@ -1,4 +1,4 @@
-import styled, { createGlobalStyle } from "styled-components";
+import styled, { createGlobalStyle, keyframes } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
   .active_checkout_dot{
@@ -15,11 +15,27 @@ export const GlobalStyle = createGlobalStyle`
   }
 `;
 
+const fadeIn = keyframes`
+  from{
+	  opacity: 0;
+  }
+  to{
+	  opacity: 1;
+  }
+`;
+
 export const CheckoutContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 
 	max-width: 550px;
+
+	animation-name: ${fadeIn};
+	animation-fill-mode: forwards;
+	animation-duration: 1s;
+	animation-delay: 0.5s;
+
+	opacity: 0;
 
 	@media screen and (min-width: 1024px) {
 		max-width: 950px;

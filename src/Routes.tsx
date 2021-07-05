@@ -9,13 +9,7 @@ import Cart from "./components/Cart";
 
 import Checkout from "./pages/Checkout";
 
-import { fetchData, ISectionData } from "./data";
-
 const Routes: React.FC = () => {
-	const [sections, setSections] = useState([] as ISectionData[]);
-
-	if (sections.length === 0) setSections(fetchData());
-
 	return (
 		<Fragment>
 			<Route
@@ -27,13 +21,14 @@ const Routes: React.FC = () => {
 					</Fragment>
 				)}
 			/>
-			<Route exact path={["/s/:value", "/p/:productName", "/"]} component={Searcher} />
+			<Route exact path={["/s/:searchValue", "/p/:productName", "/"]} component={Searcher} />
 			<Route path={["/p/:productName", "/"]} component={Product} />
 			<Switch>
 				<Route path="/checkout" component={Checkout} />
 				<Route path="/error-404" render={() => <div>Página não encontrada!</div>} />
 			</Switch>
-			<Route
+			<Route exact path={["/s/:searchValue", "/p/:productName", "/"]} component={ProductsContainer} />
+			{/* <Route
 				path="/"
 				render={(props: RouteComponentProps) => {
 					return !props.history.location.pathname.includes("/checkout") &&
@@ -53,7 +48,7 @@ const Routes: React.FC = () => {
 						``
 					);
 				}}
-			/>
+			/> */}
 		</Fragment>
 	);
 };

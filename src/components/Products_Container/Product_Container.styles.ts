@@ -2,18 +2,9 @@ import styled from "styled-components";
 
 export const SProductsContainer = styled.div`
 	width: 100%;
+	position: relative;
 
 	@media screen and (min-width: 800px) {
-		max-width: 950px !important;
-		padding: 0;
-	}
-	@media screen and (min-width: 1220px) {
-		max-width: 1200px !important;
-		padding: 0;
-	}
-
-	@media screen and (min-width: 1400px) {
-		max-width: 1300px !important;
 		padding: 0;
 	}
 
@@ -21,9 +12,6 @@ export const SProductsContainer = styled.div`
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		// grid-template-columns: auto;
-		// justify-content: center;
-		// row-gap: 50px;
 
 		@media screen and (min-width: 660px) {
 			display: grid;
@@ -47,5 +35,13 @@ export const SProductsContainer = styled.div`
 		font-size: 24px;
 		color: #000;
 		font-weight: 600;
+
+		@media screen and (min-width: 800px) {
+			margin-left: 16px;
+		}
+
+		@media screen and (min-width: 1024px) and (max-height: 770px) {
+			margin-left: 0;
+		}
 	}
 `;

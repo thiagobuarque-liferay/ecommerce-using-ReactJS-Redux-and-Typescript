@@ -23,9 +23,10 @@ button {
 
 .container {
 	max-width: 1200px;
-	margin: 0 auto;
 	position: relative;
+	margin: 0 auto;
 	padding: 0 10px;
+	min-height: 100vh;
 }
 
 @media screen and (min-width: 660px) {

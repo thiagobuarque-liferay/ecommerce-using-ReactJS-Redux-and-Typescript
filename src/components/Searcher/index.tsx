@@ -48,7 +48,7 @@ const Searcher: React.FC<props> = ({ history }) => {
 		}
 	});
 
-	scrollPageToTop();
+	// scrollPageToTop();
 
 	return (
 		<SSearcherContainer>
@@ -65,11 +65,11 @@ const Searcher: React.FC<props> = ({ history }) => {
 				</button>
 			</SSearcher>
 			<SSearchSuggestions ref={$searcher_suggestions} id="searcher_suggestions" className="hide_searcher_suggestions">
-				<Link to="/s/some_product">Feminino</Link>
-				<Link to="/s/some_product">Masculino</Link>
-				<Link to="/s/some_product">Shorts</Link>
-				<Link to="/s/some_product">Bikinis</Link>
-				<Link to="/s/some_product">Acessórios</Link>
+				<Link to="/s/feminino">Feminino</Link>
+				<Link to="/s/masculino">Masculino</Link>
+				<Link to="/s/shorts">Shorts</Link>
+				<Link to="/s/bikinis">Bikinis</Link>
+				<Link to="/s/acessórios">Acessórios</Link>
 			</SSearchSuggestions>
 		</SSearcherContainer>
 	);

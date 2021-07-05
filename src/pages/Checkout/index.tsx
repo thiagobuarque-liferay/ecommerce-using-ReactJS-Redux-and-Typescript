@@ -20,6 +20,7 @@ import Payment from "./Payment";
 import { useDispatch, useSelector } from "react-redux";
 import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
 import { convertToReal } from "../../utils";
+import { scrollPageToTop } from "../../App";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -90,6 +91,8 @@ const Checkout: React.FC<props> = ({ history }) => {
 	let total_order = convertToReal.format(
 		checkoutProducts.reduce((sum, product) => sum + product.price * product.quantity, 0),
 	);
+
+	setTimeout(scrollPageToTop, 100);
 
 	return (
 		<CheckoutContainer className="container" id="checkout_page_container">

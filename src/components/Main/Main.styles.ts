@@ -5,7 +5,14 @@ import DesktopBackground from "../../media/images/igor-rodrigues-pWlJiKKgIj8-uns
 
 export const SMain = styled.main`
 	width: 100%;
-	// height: 90vh;
+	height: 90vh;
+	max-width: 1200px;
+
+	position: relative;
+
+	margin: 0 auto;
+	padding: 0 10px;
+
 	position: relative;
 	line-height: 1;
 
@@ -14,8 +21,12 @@ export const SMain = styled.main`
 	background-repeat: no-repeat;
 	background-size: cover;
 
+	overflow: hidden;
+
+	transition: opacity var(--transition-duration) ease-in-out, height var(--transition-duration) ease-in-out;
+
 	@media screen and (min-width: 720px) {
-		height: 400px;
+		height: 500px;
 		background-image: url("${DesktopBackground}");
 	}
 

@@ -122,7 +122,7 @@ export function fetchProduct(productName: string): IProduct | null {
 	return auxProduct;
 }
 
-export function fetchData(): ISectionData[] {
+export function fetchData(): ISectionData {
 	let products: IProductCard[] = [];
 
 	let SECTION_MAX_SIZE = 9;
@@ -140,10 +140,8 @@ export function fetchData(): ISectionData[] {
 		});
 	}
 
-	return [
-		{
-			section_title: "NOVIDADEEESSS!!!",
-			products: products,
-		},
-	];
+	return {
+		section_title: "NOVIDADEEESSS!!!",
+		products: products,
+	};
 }

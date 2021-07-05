@@ -33,6 +33,10 @@ const Cart: React.FC<props> = ({ history }) => {
 		document.body.style.overflowY = "scroll";
 	};
 
+	const handleClickCartContainer = (e: any): void => {
+		if (e.target.getAttribute("id") === $cartContainer.current?.getAttribute("id")) hideCart();
+	};
+
 	const getCartProduct = (productId: number): CartProduct | null => {
 		let auxProduct = null;
 		cartProducts.forEach((product) => {
@@ -77,7 +81,7 @@ const Cart: React.FC<props> = ({ history }) => {
 	);
 
 	return (
-		<SCartContainer ref={$cartContainer} className="hide_cart" id="cart_container">
+		<SCartContainer ref={$cartContainer} className="hide_cart" id="cart_container" onClick={handleClickCartContainer}>
 			<SCart id="cart">
 				<SCartHeader id="cart_header">
 					<button type="button" id="btn_close_cart" onClick={hideCart}>
