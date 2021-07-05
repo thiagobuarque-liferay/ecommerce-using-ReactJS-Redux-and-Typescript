@@ -1,6 +1,4 @@
-import { useEffect } from "react";
 import styled from "styled-components";
-import { scrollPageToTop } from "../App";
 import { ReactComponent as LoadingSVG } from "../media/_loading.svg";
 
 const SLoadingContainer = styled.div`

@@ -6,7 +6,6 @@ import { RouteComponentProps } from "react-router-dom";
 import { IconSearch, SSearcher, SSearcherContainer, SSearchSuggestions } from "./Searcher.styles";
 
 import "./append_classes.css";
-import { scrollPageToTop } from "../../App";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -47,8 +46,6 @@ const Searcher: React.FC<props> = ({ history }) => {
 			$input_searcher.current.value = "" + value;
 		}
 	});
-
-	// scrollPageToTop();
 
 	return (
 		<SSearcherContainer>
