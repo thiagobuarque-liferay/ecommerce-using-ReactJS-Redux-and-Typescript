@@ -1,12 +1,15 @@
 import React from "react";
+import { RouteComponentProps } from "react-router-dom";
 
 import { LeftContainer, FormPayment } from "./checkout.styles";
 
-interface props {
+interface props extends RouteComponentProps<any> {
 	finishOrder: () => void;
 }
 
-const Payment: React.FC<props> = ({ finishOrder }) => {
+const Payment: React.FC<props> = ({ history, finishOrder }) => {
+	if (history.location.pathname !== "/checkout/payment") return null;
+
 	return (
 		<LeftContainer id="payment_container">
 			<span className="instruction_message">Agora o pagamento.</span>

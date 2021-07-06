@@ -76,66 +76,6 @@ export const SProduct = styled.div`
 	}
 `;
 
-export const SProductImages = styled.div`
-	width: 100%;
-	max-width: 520px;
-	margin: 0 auto;
-
-	padding-bottom: 10px;
-
-	overflow: hidden;
-
-	position: relative;
-
-	@media screen and (min-width: 800px) {
-		grid-area: pimgs;
-		max-width: 520px;
-		margin: 0;
-	}
-
-	button#btn_left_carousel_product_images {
-		padding: 12px;
-		cursor: pointer;
-
-		position: absolute;
-		left: 0;
-		top: calc(50% - 25px);
-
-		z-index: 2;
-
-		> svg {
-			width: 24px;
-		}
-	}
-
-	button#btn_right_carousel_product_images {
-		padding: 12px;
-		cursor: pointer;
-
-		position: absolute;
-		right: 0;
-		top: calc(50% - 25px);
-
-		z-index: 2;
-
-		> svg {
-			width: 24px;
-		}
-	}
-
-	div {
-		width: calc(300% - 0px);
-		transition: transform 0.2s ease-out;
-
-		display: grid;
-		grid-template-columns: 33.33% 33.33% 33.33%;
-		img {
-			width: 100%;
-			border-radius: 2px;
-		}
-	}
-`;
-
 export const SProductDescription = styled.div`
 	width 100%;
 

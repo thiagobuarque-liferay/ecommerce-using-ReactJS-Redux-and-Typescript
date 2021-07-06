@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { RouteComponentProps } from "react-router-dom";
+import { ANIMATION_DURATION } from "../../App";
 
 import { SMain, SMainContent } from "./Main.styles";
 
@@ -20,16 +21,10 @@ const Main: React.FC<props> = ({ history }) => {
 		$main.current.classList.add("main_exit_animation");
 		setTimeout(() => {
 			setUnloadComponent(true);
-		}, 1000);
+		}, ANIMATION_DURATION);
 	} else if (history.location.pathname !== "/") return null;
 	return (
-		<SMain
-			ref={$main}
-			onClick={() => history.push("/s/colecao verao")}
-			// style={{
-			// 	height: `${window.innerHeight < 720 ? 0.9 * window.innerHeight : 0.85 * window.innerHeight}px`,
-			// }}
-		>
+		<SMain ref={$main} onClick={() => history.push("/s/colecao%20verao")}>
 			<SMainContent id="main-content">
 				<p id="main_text">O VERÃO CHEGOU!</p>
 				<p id="secondary_text">AS NOVAS TENDÊNCIAS TAMBÉM</p>

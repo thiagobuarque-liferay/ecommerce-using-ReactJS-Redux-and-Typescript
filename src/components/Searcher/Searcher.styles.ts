@@ -45,6 +45,10 @@ export const SSearcherContainer = styled.div`
 	margin-top: 25px;
     margin-bottom: -15px;
 
+	transition: all var(--transition-duration) ease-in-out;
+
+	overflow: hidden;
+
 	@media screen and (min-width: 760px) {
 		height: 160px;
 	}
@@ -56,6 +60,7 @@ export const SSearcher = styled.form`
 	position: relative;
 
 	width: 100%;
+	// height: 100px;
 	max-width: 1100px;
 
 	background: #f2f2f2;

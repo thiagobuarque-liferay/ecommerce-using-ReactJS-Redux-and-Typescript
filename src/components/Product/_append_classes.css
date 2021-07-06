@@ -10,20 +10,3 @@
 .color_focus {
 	border: 2px solid var(--highlight-color) !important;
 }
-
-.product_exit_animation {
-	min-height: 0 !important;
-	height: 0 !important;
-}
-
-@keyframes kf_exit_main_animation {
-	0% {
-		opacity: 1;
-	}
-	100% {
-		/* margin-bottom: 0px; */
-		opacity: 0;
-		height: 0 !important;
-		/* display: none; */
-	}
-}

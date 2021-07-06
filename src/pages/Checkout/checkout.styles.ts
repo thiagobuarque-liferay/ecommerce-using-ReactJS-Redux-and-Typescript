@@ -1,18 +1,7 @@
 import styled, { createGlobalStyle, keyframes } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
-  .active_checkout_dot{
-	background: var(--highlight-color) !important;
-  }
-  .info_address_item{
-	>span{
-		opacity: 0.6;
-	}
-	>input{
-		opacity: 0.6;
-		pointer-events:none;
-	}
-  }
+  
 `;
 
 const fadeIn = keyframes`
@@ -54,6 +43,23 @@ export const CheckoutContainer = styled.div`
 	}
 
 	margin-top: 25px;
+
+	// Append classes
+	.active_checkout_dot {
+		background: var(--highlight-color) !important;
+	}
+
+	.field_error_message {
+		color: var(--highlight-color);
+		font-size: 14px;
+	}
+
+	.innactive_form_field {
+		> span,
+		> input {
+			opacity: 0.6;
+		}
+	}
 `;
 
 export const CheckoutHeader = styled.div`
@@ -212,10 +218,13 @@ export const AddressDetailsContainer = styled.div`
 
 	#form_item_state {
 		grid-area: state;
+		width: 50%;
 	}
 
 	#form_item_city {
 		grid-area: city;
+		width: 150%;
+		margin-left: -50%;
 	}
 
 	#form_item_house_number {

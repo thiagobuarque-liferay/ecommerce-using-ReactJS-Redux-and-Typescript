@@ -7,6 +7,7 @@ import { SProductsContainer } from "./Product_Container.styles";
 import { RouteComponentProps } from "react-router";
 import { fetchData, IProductCard } from "../../data";
 import LoadingContainer from "../LoadingContainer";
+import { ANIMATION_DURATION } from "../../App";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -29,12 +30,12 @@ const ProductsContainer: React.FC<props> = ({ history, match }) => {
 			setProducts(sectionData.products);
 
 			setIsFetchingData(false);
-		}, 1500);
+		}, ANIMATION_DURATION * 1.5);
 	}
 
 	let section_title = "Novidades!!!";
 
-	if (match.params.searchValue) section_title = `Resultados para ${match.params.searchValue}`;
+	if (match.params.searchValue) section_title = `Resultados para "${match.params.searchValue}"`;
 	else if (match.params.productName) section_title = `Outras peças incríveis`;
 
 	return (

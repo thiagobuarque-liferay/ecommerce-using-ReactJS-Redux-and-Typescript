@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import { RouteComponentProps } from "react-router-dom";
@@ -6,6 +6,7 @@ import { RouteComponentProps } from "react-router-dom";
 import { IconSearch, SSearcher, SSearcherContainer, SSearchSuggestions } from "./Searcher.styles";
 
 import "./append_classes.css";
+import { scrollPageToTop } from "../../App";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -14,10 +15,13 @@ interface RouteParams {
 	value: string | undefined;
 }
 
-const Searcher: React.FC<props> = ({ history }) => {
+const Searcher: React.FC<props> = ({ history, match }) => {
 	const { category, value } = useParams<RouteParams>();
 	const $searcher_suggestions = useRef<HTMLDivElement>(null);
 	const $input_searcher = useRef<HTMLInputElement>(null);
+	const searcherContainer = useRef<HTMLDivElement>(null);
+
+	const [unloadComponent, setUnloadComponent] = useState(false);
 
 	const hideShowSearchSuggestions = (): void => {
 		if (
@@ -40,15 +44,27 @@ const Searcher: React.FC<props> = ({ history }) => {
 		handleSearch();
 	};
 
+	if (match.params.searchValue) scrollPageToTop();
+
 	useEffect(() => {
 		if (category && $input_searcher.current) {
 			$searcher_suggestions.current?.classList.add("hide_searcher_suggestions");
 			$input_searcher.current.value = "" + value;
 		}
+		if ((match.params.searchValue || match.params.productName) && $input_searcher.current)
+			$input_searcher.current.value = "" + (match.params.searchValue || match.params.productName.replaceAll("_", " "));
 	});
 
+	if (history.location.pathname.includes("checkout") && searcherContainer.current) {
+		searcherContainer.current?.classList.add("element_exit_animation");
+		setTimeout(() => setUnloadComponent(true), 1000);
+	} else if (history.location.pathname.includes("checkout")) return null;
+	else if (!history.location.pathname.includes("checkout") && unloadComponent) setUnloadComponent(false);
+
+	if (unloadComponent) return null;
+
 	return (
-		<SSearcherContainer>
+		<SSearcherContainer ref={searcherContainer}>
 			<SSearcher onSubmit={handleFormSubmit}>
 				<input
 					ref={$input_searcher}

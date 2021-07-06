@@ -1,38 +1,33 @@
 import React, { useEffect, useState, useRef } from "react";
+import { Route, RouteComponentProps } from "react-router-dom";
+import { useDispatch } from "react-redux";
+
+import "./_append_classes.css";
+import { SProduct, SProductDescription } from "./Product.styles";
 
 import ProductDetails from "./ProductDetails";
 import ProductImages from "./ProductImages";
 
-import { SProduct, SProductDescription } from "./Product.styles";
-
-import "./_append_classes.css";
-
-import { fetchProduct } from "../../data";
-
-import { IProduct } from "../../data";
-import { useDispatch } from "react-redux";
+import { fetchProduct, IProduct } from "../../data";
 import { DuxCartProductAction } from "../../redux/cartReducer";
-import { Route, RouteComponentProps } from "react-router-dom";
+
 import LoadingContainer from "../LoadingContainer";
-import { scrollPageToTop } from "../../App";
+import { ANIMATION_DURATION } from "../../App";
 
 interface ProductProps extends RouteComponentProps<any> {}
 
-const Product: React.FC<ProductProps> = ({ history, match }) => {
-	const $description = useRef<HTMLDivElement>(null);
-	const $mobileBtnAddToCart = useRef<HTMLButtonElement>(null);
-	const firstRender = useRef(true);
+const Product: React.FC<ProductProps> = ({ match }) => {
+	const descriptionContainer = useRef<HTMLDivElement>(null);
+	const mobileBtnAddToCart = useRef<HTMLButtonElement>(null);
+	const productContainer = useRef<HTMLDivElement>(null);
 
-	const [product, setProduct] = useState<IProduct | null>(null);
-
-	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520 ? true : false);
-
-	const $productContainer = useRef<HTMLDivElement>(null);
-
-	const [unloadComponent, setUnloadComponent] = useState(false);
-
+	const isFirstRender = useRef(true);
 	const currentColor = useRef<string>("");
 	const currentSize = useRef<string>("");
+
+	const [productData, setProduct] = useState<IProduct | null>(null);
+	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520 ? true : false);
+	const [unloadComponent, setUnloadComponent] = useState(false);
 
 	const dispatchAddProductToCart = useDispatch();
 
@@ -45,16 +40,16 @@ const Product: React.FC<ProductProps> = ({ history, match }) => {
 	};
 
 	const addToCart = (): void => {
-		if (!product) return;
+		if (!productData) return;
 
 		let aux: DuxCartProductAction = {
 			type: "@cart/ADD_PRODUCT",
 			data: {
-				productId: product.id,
-				name: product.name,
-				price: product.new_price,
+				productId: productData.id,
+				name: productData.name,
+				price: productData.new_price,
 				quantity: 1,
-				image: product.images[0],
+				image: productData.images[0],
 				color: currentColor.current,
 				size: currentSize.current,
 			},
@@ -67,69 +62,73 @@ const Product: React.FC<ProductProps> = ({ history, match }) => {
 		else setShowAddToCartMobile(false);
 	};
 
+	const scrollPageToProduct = () => productContainer.current?.scrollIntoView();
+
 	useEffect(() => {
-		if (firstRender.current) {
-			firstRender.current = false;
+		if (isFirstRender.current) {
+			isFirstRender.current = false;
 			if (!window.onresize) window.onresize = handleResize;
 		}
-	}, [product]);
 
-	if (!match.params.productName && !firstRender.current && !unloadComponent && $productContainer.current != null) {
-		$productContainer.current.classList.add("product_exit_animation");
+		return () => {
+			window.onresize = null;
+		};
+	}, [productData]);
+
+	if (!match.params.productName && !isFirstRender.current && !unloadComponent && productContainer.current != null) {
+		productContainer.current.classList.add("element_exit_animation");
 		setTimeout(() => {
 			setUnloadComponent(true);
-			firstRender.current = true;
-		}, 1000);
+			isFirstRender.current = true;
+		}, ANIMATION_DURATION);
 	} else if (!match.params.productName && (unloadComponent || !unloadComponent)) {
-		if (product) setProduct(null);
+		if (productData) setProduct(null);
 		return null;
 	}
 
 	if (match.params.productName !== undefined && unloadComponent) setUnloadComponent(false);
 
 	if (
-		!product ||
+		!productData ||
 		(match.params.productName !== undefined &&
-			match.params.productName.toLowerCase().replaceAll("_", " ") !== product.name.toLowerCase())
+			match.params.productName.toLowerCase().replaceAll("_", " ") !== productData.name.toLowerCase())
 	) {
 		let productName = match.params.productName.toLowerCase().replaceAll("_", " ");
 
-		// In case it's firefox the scroll event needs to have a large delay to run. This is because firefox
-		// cancel scroll event/animation if html scroll height changes at the same time
-		// @ts-ignore
-		if (typeof InstallTrigger !== "undefined") setTimeout(scrollPageToTop, 1000);
-		else setTimeout(scrollPageToTop, 500);
+		// The delay is just to wait to this component refer the new SProduct used
+		// as the loading parent
+		setTimeout(scrollPageToProduct, ANIMATION_DURATION / 2);
 		setTimeout(() => {
 			setProduct(fetchProduct(productName));
-		}, 1000);
+		}, ANIMATION_DURATION);
 		currentColor.current = "";
 		currentSize.current = "";
 		return (
-			<SProduct style={{ height: "100%" }}>
+			<SProduct ref={productContainer} style={{ height: "100%" }}>
 				<LoadingContainer />
 			</SProduct>
 		);
-	} else if (product && currentColor.current === "" && currentSize.current === "") {
-		setCurrentColor(product.colors[0].name);
-		setCurrentSize(product.sizes[0]);
+	} else if (productData && currentColor.current === "" && currentSize.current === "") {
+		setCurrentColor(productData.colors[0].name);
+		setCurrentSize(productData.sizes[0]);
 	}
 
 	return (
-		<SProduct ref={$productContainer}>
+		<SProduct ref={productContainer}>
 			{showAddToCartMobile ? (
-				<button ref={$mobileBtnAddToCart} onClick={addToCart} id="mobile_btn_add_to_cart" type="button">
+				<button ref={mobileBtnAddToCart} onClick={addToCart} id="mobile_btn_add_to_cart" type="button">
 					ADICIONAR AO CARRINHO
 				</button>
 			) : (
 				``
 			)}
-			<h4 id="product_name">{product.name}</h4>
-			<ProductImages images={product.images} />
+			<h4 id="product_name">{productData.name}</h4>
+			<ProductImages images={productData.images} />
 			<Route
 				path="/"
 				render={(props: RouteComponentProps) => (
 					<ProductDetails
-						data={product}
+						data={productData}
 						addToCart={addToCart}
 						setCurrentColor={setCurrentColor}
 						setCurrentSize={setCurrentSize}
@@ -139,13 +138,13 @@ const Product: React.FC<ProductProps> = ({ history, match }) => {
 			/>
 
 			<SProductDescription id="product_description_container">
-				<button type="button" onClick={() => $description.current?.classList.toggle("show_description")}>
+				<button type="button" onClick={() => descriptionContainer.current?.classList.toggle("show_description")}>
 					<span>Ver detalhes do produto</span>
 					<span>+</span>
 				</button>
-				<div ref={$description} id="product_description">
+				<div ref={descriptionContainer} id="product_description">
 					<span className="product_section_label">Decrição</span>
-					<p>{product.description}</p>
+					<p>{productData.description}</p>
 				</div>
 			</SProductDescription>
 		</SProduct>

@@ -25,6 +25,8 @@ export const SMain = styled.main`
 
 	transition: opacity var(--transition-duration) ease-in-out, height var(--transition-duration) ease-in-out;
 
+	cursor: pointer;
+
 	@media screen and (min-width: 720px) {
 		height: 500px;
 		background-image: url("${DesktopBackground}");
@@ -100,6 +102,13 @@ export const SMainContent = styled.div`
 		font-weight: 800;
 		color: var(--highlight-color);
 		letter-spacing: 1px;
+
+		transition: all 0.2s ease-in-out;
+
+		&:hover {
+			background: var(--highlight-color);
+			color: #fff;
+		}
 
 		@media screen and (min-width: 600px) {
 			width: 200px;

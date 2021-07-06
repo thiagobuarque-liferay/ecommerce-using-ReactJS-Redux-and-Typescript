@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { RouteComponentProps, Route, Switch } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { RouteComponentProps, Route } from "react-router-dom";
 
 import { ReactComponent as DeliveryIcon } from "../../media/icons/003-delivery.svg";
 import { ReactComponent as ChequeIcon } from "../../media/icons/042-cheque.svg";
@@ -10,12 +10,11 @@ import {
 	CheckoutHeaderDot,
 	OrderDetails,
 	OrderProducts,
-	GlobalStyle,
 	ContainerEmptyCarMessage,
 } from "./checkout.styles";
 
 import CartItem from "../../components/Cart/CartItem";
-import Address from "./Address";
+import AddressForm from "./AddressForm";
 import Payment from "./Payment";
 import { useDispatch, useSelector } from "react-redux";
 import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
@@ -29,7 +28,7 @@ const Checkout: React.FC<props> = ({ history }) => {
 		(state: CartProductsState) => state.products,
 	);
 
-	const [orderFinished, setOrderFinished] = useState(false);
+	const [isOrderFinished, setOrderFinished] = useState(false);
 
 	const dispatch = useDispatch();
 
@@ -76,7 +75,11 @@ const Checkout: React.FC<props> = ({ history }) => {
 		history.push("/error-404");
 	}
 
-	if (checkoutProducts.length === 0 && !orderFinished) {
+	useEffect(() => {
+		setTimeout(scrollPageToTop, 100);
+	}, []);
+
+	if (checkoutProducts.length === 0 && !isOrderFinished) {
 		setTimeout(() => (window.location.href = "/"), 3500);
 		return (
 			<ContainerEmptyCarMessage>
@@ -91,8 +94,6 @@ const Checkout: React.FC<props> = ({ history }) => {
 	let total_order = convertToReal.format(
 		checkoutProducts.reduce((sum, product) => sum + product.price * product.quantity, 0),
 	);
-
-	setTimeout(scrollPageToTop, 100);
 
 	return (
 		<CheckoutContainer className="container" id="checkout_page_container">
@@ -115,13 +116,12 @@ const Checkout: React.FC<props> = ({ history }) => {
 					</div>
 				</CheckoutHeaderDot>
 			</CheckoutHeader>
-			<Switch>
-				<Route path="/checkout/address" render={Address} />
-				<Route
-					path="/checkout/payment"
-					render={(props: RouteComponentProps) => <Payment {...props} finishOrder={finishOrder}></Payment>}
-				/>
-			</Switch>
+
+			<Route path="/checkout" component={AddressForm} />
+			<Route
+				path="/checkout"
+				render={(props: RouteComponentProps<any>) => <Payment {...props} finishOrder={finishOrder} />}
+			/>
 
 			<OrderDetails>
 				<div id="order_details_header">
@@ -148,7 +148,6 @@ const Checkout: React.FC<props> = ({ history }) => {
 					))}
 				</OrderProducts>
 			</OrderDetails>
-			<GlobalStyle />
 		</CheckoutContainer>
 	);
 };
