@@ -13,6 +13,7 @@ import { DuxCartProductAction } from "../../redux/cartReducer";
 
 import LoadingContainer from "../LoadingContainer";
 import { ANIMATION_DURATION } from "../../App";
+import { scrollPageToTop, setPageTitle } from "../../utils";
 
 interface ProductProps extends RouteComponentProps<any> {}
 
@@ -26,7 +27,7 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 	const currentSize = useRef<string>("");
 
 	const [productData, setProduct] = useState<IProduct | null>(null);
-	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520 ? true : false);
+	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520);
 	const [unloadComponent, setUnloadComponent] = useState(false);
 
 	const dispatchAddProductToCart = useDispatch();
@@ -38,6 +39,8 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 	const setCurrentSize = (size: string) => {
 		currentSize.current = size;
 	};
+
+	let productName = match.params.productName;
 
 	const addToCart = (): void => {
 		if (!productData) return;
@@ -62,47 +65,50 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 		else setShowAddToCartMobile(false);
 	};
 
-	const scrollPageToProduct = () => productContainer.current?.scrollIntoView();
+	const handleUnloadComponent = () => {
+		if (productContainer.current === null) return;
+		productContainer.current.classList.add("element_exit_animation");
+		setTimeout(() => {
+			setUnloadComponent(true);
+			isFirstRender.current = true;
+		}, ANIMATION_DURATION);
+	};
+
+	const needToUnloadComponent = () => !productName && !isFirstRender.current && !unloadComponent;
 
 	useEffect(() => {
 		if (isFirstRender.current) {
 			isFirstRender.current = false;
 			if (!window.onresize) window.onresize = handleResize;
 		}
-
+		scrollPageToTop();
 		return () => {
 			window.onresize = null;
 		};
-	}, [productData]);
+	}, [productData, showAddToCartMobile]);
 
-	if (!match.params.productName && !isFirstRender.current && !unloadComponent && productContainer.current != null) {
-		productContainer.current.classList.add("element_exit_animation");
-		setTimeout(() => {
-			setUnloadComponent(true);
-			isFirstRender.current = true;
-		}, ANIMATION_DURATION);
-	} else if (!match.params.productName && (unloadComponent || !unloadComponent)) {
+	if (needToUnloadComponent()) handleUnloadComponent();
+	else if (!productName) {
 		if (productData) setProduct(null);
 		return null;
 	}
 
-	if (match.params.productName !== undefined && unloadComponent) setUnloadComponent(false);
+	if (productName && unloadComponent) setUnloadComponent(false);
 
 	if (
 		!productData ||
-		(match.params.productName !== undefined &&
-			match.params.productName.toLowerCase().replaceAll("_", " ") !== productData.name.toLowerCase())
+		(productName && productName.toLowerCase().replaceAll("_", " ") !== productData.name.toLowerCase())
 	) {
-		let productName = match.params.productName.toLowerCase().replaceAll("_", " ");
+		let cleanedProductName = productName.toLowerCase().replaceAll("_", " ");
 
-		// The delay is just to wait to this component refer the new SProduct used
-		// as the loading parent
-		setTimeout(scrollPageToProduct, ANIMATION_DURATION / 2);
+		// Fake fetch call
 		setTimeout(() => {
-			setProduct(fetchProduct(productName));
+			setProduct(fetchProduct(cleanedProductName));
 		}, ANIMATION_DURATION);
+
 		currentColor.current = "";
 		currentSize.current = "";
+
 		return (
 			<SProduct ref={productContainer} style={{ height: "100%" }}>
 				<LoadingContainer />
@@ -112,6 +118,8 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 		setCurrentColor(productData.colors[0].name);
 		setCurrentSize(productData.sizes[0]);
 	}
+
+	if (productData) setPageTitle(productData.name);
 
 	return (
 		<SProduct ref={productContainer}>
@@ -126,7 +134,7 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 			<ProductImages images={productData.images} />
 			<Route
 				path="/"
-				render={(props: RouteComponentProps) => (
+				component={(props: RouteComponentProps) => (
 					<ProductDetails
 						data={productData}
 						addToCart={addToCart}

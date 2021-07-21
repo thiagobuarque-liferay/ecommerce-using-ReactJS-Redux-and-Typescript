@@ -18,8 +18,7 @@ import AddressForm from "./AddressForm";
 import Payment from "./Payment";
 import { useDispatch, useSelector } from "react-redux";
 import { CartProduct, CartProductsState, DuxCartProductAction } from "../../redux/cartReducer";
-import { convertToReal } from "../../utils";
-import { scrollPageToTop } from "../../App";
+import { convertToReal, scrollPageToTop } from "../../utils";
 
 interface props extends RouteComponentProps<any> {}
 

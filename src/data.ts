@@ -125,7 +125,7 @@ export function fetchProduct(productName: string): IProduct | null {
 export function fetchData(): ISectionData {
 	let products: IProductCard[] = [];
 
-	let SECTION_MAX_SIZE = 9;
+	let SECTION_MAX_SIZE = Math.floor(Math.random() * (15 - 10 + 1)) + 10;
 
 	let randomProduct: IProduct;
 	while (products.length < SECTION_MAX_SIZE) {

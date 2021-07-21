@@ -13,13 +13,7 @@ import "./App.css";
 
 export const ANIMATION_DURATION = 1000;
 
-export const scrollPageToTop = () => {
-	document.getElementsByTagName("html")[0].scrollTo(0, 0);
-	window.scrollTo(0, 0);
-};
-
 const App: React.FC = () => {
-	console.log("update");
 	return (
 		<Router>
 			<div className="App">
