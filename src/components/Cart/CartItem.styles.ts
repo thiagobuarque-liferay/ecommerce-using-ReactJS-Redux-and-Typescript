@@ -28,12 +28,12 @@ export const SCartItemData = styled.div`
 	display: flex;
 	flex-direction: column;
 
-	p.cart_item_name {
+	a.cart_item_name {
 		font-size: 14px;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		margin-bottom: 4px;
+		margin: 14px 0;
 	}
 
 	span.cart_item_price {
@@ -86,7 +86,6 @@ export const SCartItemQuantityForm = styled.div`
 		width: 50px;
 		font-size: 12px;
 		font-weight: 600;
-		color: #313131;
 		border: 1px solid #f1f1f1;
 		padding: 4px 0;
 		text-align: center;

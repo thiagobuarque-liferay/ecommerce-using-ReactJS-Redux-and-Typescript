@@ -48,10 +48,14 @@ const CartItem: React.FC<props> = ({
 	return (
 		<SCartItem>
 			<div className="cart_item_image">
-				<img src={require(`../../media/images/${image}`).default} alt={"" + name} />
+				<a href={`/p/${name.toLowerCase().replaceAll(" ", "_")}`}>
+					<img src={require(`../../media/images/${image}`).default} alt={"" + name} />
+				</a>
 			</div>
 			<SCartItemData className="cart_item_data">
-				<p className="cart_item_name">{name}</p>
+				<a href={`/p/${name.toLowerCase().replaceAll(" ", "_")}`} className="cart_item_name">
+					{name}
+				</a>
 				<span className="cart_item_price">{convertToReal.format(price)}</span>
 				<SCartItemDetails className="cart_item_details">
 					<span className="cart_item_details__size">TAMANHO: {size}</span>

@@ -119,7 +119,7 @@ const Checkout: React.FC<props> = ({ history }) => {
 			<Route path="/checkout" component={AddressForm} />
 			<Route
 				path="/checkout"
-				render={(props: RouteComponentProps<any>) => <Payment {...props} finishOrder={finishOrder} />}
+				component={(props: RouteComponentProps<any>) => <Payment {...props} finishOrder={finishOrder} />}
 			/>
 
 			<OrderDetails>

@@ -6,7 +6,7 @@ export const SProduct = styled.div`
 	width: 100vw;
 	max-width: 520px;
 	//height: 500px;
-	min-height: 100%;
+	// min-height: 100%;
 	padding: 0 10px;
 
 	margin: 0 auto;
@@ -58,6 +58,10 @@ export const SProduct = styled.div`
 
 		color: #fff;
 		font-weight: 600;
+
+		@media screen and (min-width: 520px) {
+			display: none;
+		}
 	}
 
 	h4#product_name {

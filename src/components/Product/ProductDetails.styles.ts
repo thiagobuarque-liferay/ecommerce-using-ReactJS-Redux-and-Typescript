@@ -145,8 +145,8 @@ export const SBtnAddToCart = styled(DesktopButton)`
 `;
 
 export const SBtnBuy = styled(DesktopButton)`
-	width: calc(60% - 15px);
-	background: #313131;
+	width: calc(60% - 25px);
+	background: var(--text-color);
 	margin-left: 10px;
 
 	color: #fff;

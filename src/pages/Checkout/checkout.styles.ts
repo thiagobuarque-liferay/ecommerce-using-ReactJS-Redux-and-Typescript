@@ -54,7 +54,7 @@ export const CheckoutContainer = styled.div`
 		font-size: 14px;
 	}
 
-	.innactive_form_field {
+	.disabled_form_field {
 		> span,
 		> input {
 			opacity: 0.6;
@@ -191,6 +191,10 @@ export const LeftContainer = styled.div`
 		border-radius: 5px;
 
 		margin-top: 8px;
+
+		&:disabled {
+			opacity: 0.6;
+		}
 	}
 
 	#form_item_select_payment_method {

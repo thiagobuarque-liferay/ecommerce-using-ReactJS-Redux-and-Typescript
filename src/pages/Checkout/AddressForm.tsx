@@ -3,6 +3,7 @@ import { RouteComponentProps } from "react-router-dom";
 import getUserAddressByCEP, { BrazilianAddress, validateCEP } from "./cep";
 import { LeftContainer, FormAddress, AddressDetailsContainer } from "./checkout.styles";
 import { useFormik } from "formik";
+import { setPageTitle } from "../../utils";
 
 interface props extends RouteComponentProps<any> {}
 
@@ -34,7 +35,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 		return errors;
 	};
 
-	const handleSubmit = (values: HouseAddress) => {
+	const handleSubmit = () => {
 		history.push("/checkout/payment");
 	};
 
@@ -48,6 +49,8 @@ const AddressForm: React.FC<props> = ({ history }) => {
 	});
 
 	if (history.location.pathname !== "/checkout/address") return null;
+
+	setPageTitle("Endereço - Fechar pedido");
 
 	return (
 		<LeftContainer id="address_container">
@@ -66,7 +69,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 				</div>
 				<AddressDetailsContainer>
 					<div
-						className={`form_item info_address_item ${!userAddress ? "innactive_form_field" : ""}`}
+						className={`form_item info_address_item ${!userAddress ? "disabled_form_field" : ""}`}
 						id="form_item_address"
 					>
 						<span className="form_item_name">
@@ -75,7 +78,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 						<input type="text" id="input_address" readOnly value={userAddress?.logradouro || ""} />
 					</div>
 					<div
-						className={`form_item info_address_item ${!userAddress ? "innactive_form_field" : ""}`}
+						className={`form_item info_address_item ${!userAddress ? "disabled_form_field" : ""}`}
 						id="form_item_state"
 					>
 						<span className="form_item_name">
@@ -85,7 +88,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 					</div>
 
 					<div
-						className={`form_item info_address_item ${!userAddress ? "innactive_form_field" : ""}`}
+						className={`form_item info_address_item ${!userAddress ? "disabled_form_field" : ""}`}
 						id="form_item_city"
 					>
 						<span className="form_item_name">
@@ -99,7 +102,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 						/>
 					</div>
 					<div
-						className={`form_item info_address_item ${!userAddress ? "innactive_form_field" : ""}`}
+						className={`form_item info_address_item ${!userAddress ? "disabled_form_field" : ""}`}
 						id="form_item_house_number"
 					>
 						<span className="form_item_name">
@@ -121,7 +124,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 						)}
 					</div>
 					<div
-						className={`form_item info_address_item ${!userAddress ? "innactive_form_field" : ""}`}
+						className={`form_item info_address_item ${!userAddress ? "disabled_form_field" : ""}`}
 						id="form_item_house_number_complement"
 					>
 						<span className="form_item_name">Complemento</span>

@@ -15,10 +15,10 @@ import { convertToReal } from "../../utils";
 
 interface props extends RouteComponentProps<any> {}
 
-const Cart: React.FC<props> = ({ history }) => {
-	const $cartContainer = useRef<HTMLDivElement>(null);
-	const $cartBody = useRef<HTMLDivElement>(null);
-	const $cartBodyContent = useRef<HTMLDivElement>(null);
+const Cart: React.FC<props> = () => {
+	const cartContainer = useRef<HTMLDivElement>(null);
+	const cartBody = useRef<HTMLDivElement>(null);
+	const cartBodyContent = useRef<HTMLDivElement>(null);
 
 	const [firstLoadComplete, setFirstLoadComplete] = useState(false);
 
@@ -29,12 +29,12 @@ const Cart: React.FC<props> = ({ history }) => {
 	const dispatchCart = useDispatch();
 
 	const hideCart = (): void => {
-		$cartContainer.current?.classList.add("hide_cart");
+		cartContainer.current?.classList.add("hide_cart");
 		document.body.style.overflowY = "scroll";
 	};
 
 	const handleClickCartContainer = (e: any): void => {
-		if (e.target.getAttribute("id") === $cartContainer.current?.getAttribute("id")) hideCart();
+		if (e.target.getAttribute("id") === cartContainer.current?.getAttribute("id")) hideCart();
 	};
 
 	const getCartProduct = (productId: number): CartProduct | null => {
@@ -81,7 +81,7 @@ const Cart: React.FC<props> = ({ history }) => {
 	);
 
 	return (
-		<SCartContainer ref={$cartContainer} className="hide_cart" id="cart_container" onClick={handleClickCartContainer}>
+		<SCartContainer ref={cartContainer} className="hide_cart" id="cart_container" onClick={handleClickCartContainer}>
 			<SCart id="cart">
 				<SCartHeader id="cart_header">
 					<button type="button" id="btn_close_cart" onClick={hideCart}>
@@ -91,14 +91,14 @@ const Cart: React.FC<props> = ({ history }) => {
 					<CartIcon id="cart__cart_icon" />
 					<span>Carrinho</span>
 				</SCartHeader>
-				<SCartBody ref={$cartBody} id="cart_body">
-					{firstLoadComplete && $cartBody.current && $cartBodyContent.current ? (
-						<ScrollBar parent={$cartBody.current} contentContainer={$cartBodyContent.current} />
+				<SCartBody ref={cartBody} id="cart_body">
+					{firstLoadComplete && cartBody.current && cartBodyContent.current ? (
+						<ScrollBar parent={cartBody.current} contentContainer={cartBodyContent.current} />
 					) : (
 						``
 					)}
 					{cartProducts.length === 0 ? <h4 id="empty_cart_message">Seu carrinho está vazio</h4> : ``}
-					<div ref={$cartBodyContent} id="cart_body_content">
+					<div ref={cartBodyContent} id="cart_body_content">
 						{cartProducts.map((product, i) => (
 							<CartItem
 								key={i}

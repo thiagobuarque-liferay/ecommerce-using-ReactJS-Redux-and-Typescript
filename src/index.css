@@ -2,6 +2,7 @@
 
 * {
 	box-sizing: border-box;
+	color: var(--text-color);
 }
 
 html,
@@ -16,7 +17,6 @@ body {
 	margin: 0;
 	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji",
 		"Segoe UI Emoji", "Segoe UI Symbol";
-	color: #313131;
 	font-weight: 500;
 	background-color: #fafafa;
 

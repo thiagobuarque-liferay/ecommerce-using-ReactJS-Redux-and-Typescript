@@ -1,5 +1,6 @@
 import React from "react";
 import { RouteComponentProps } from "react-router-dom";
+import { setPageTitle } from "../../utils";
 
 import { LeftContainer, FormPayment } from "./checkout.styles";
 
@@ -9,6 +10,8 @@ interface props extends RouteComponentProps<any> {
 
 const Payment: React.FC<props> = ({ history, finishOrder }) => {
 	if (history.location.pathname !== "/checkout/payment") return null;
+
+	setPageTitle("Pagamento - Fechar pedido");
 
 	return (
 		<LeftContainer id="payment_container">

@@ -22,12 +22,10 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 	const mobileBtnAddToCart = useRef<HTMLButtonElement>(null);
 	const productContainer = useRef<HTMLDivElement>(null);
 
-	const isFirstRender = useRef(true);
 	const currentColor = useRef<string>("");
 	const currentSize = useRef<string>("");
 
 	const [productData, setProduct] = useState<IProduct | null>(null);
-	const [showAddToCartMobile, setShowAddToCartMobile] = useState(window.innerWidth <= 520);
 	const [unloadComponent, setUnloadComponent] = useState(false);
 
 	const dispatchAddProductToCart = useDispatch();
@@ -60,32 +58,19 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 		dispatchAddProductToCart(aux);
 	};
 
-	const handleResize = (): void => {
-		if (window.innerWidth <= 520) setShowAddToCartMobile(true);
-		else setShowAddToCartMobile(false);
-	};
-
 	const handleUnloadComponent = () => {
 		if (productContainer.current === null) return;
 		productContainer.current.classList.add("element_exit_animation");
 		setTimeout(() => {
 			setUnloadComponent(true);
-			isFirstRender.current = true;
 		}, ANIMATION_DURATION);
 	};
 
-	const needToUnloadComponent = () => !productName && !isFirstRender.current && !unloadComponent;
+	const needToUnloadComponent = () => !productName && !unloadComponent;
 
 	useEffect(() => {
-		if (isFirstRender.current) {
-			isFirstRender.current = false;
-			if (!window.onresize) window.onresize = handleResize;
-		}
 		scrollPageToTop();
-		return () => {
-			window.onresize = null;
-		};
-	}, [productData, showAddToCartMobile]);
+	}, [productData]);
 
 	if (needToUnloadComponent()) handleUnloadComponent();
 	else if (!productName) {
@@ -97,8 +82,9 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 
 	if (
 		!productData ||
-		(productName && productName.toLowerCase().replaceAll("_", " ") !== productData.name.toLowerCase())
+		(productName !== undefined && productName.toLowerCase().replaceAll("_", " ") !== productData.name.toLowerCase())
 	) {
+		if (!productName) return null;
 		let cleanedProductName = productName.toLowerCase().replaceAll("_", " ");
 
 		// Fake fetch call
@@ -123,13 +109,9 @@ const Product: React.FC<ProductProps> = ({ match }) => {
 
 	return (
 		<SProduct ref={productContainer}>
-			{showAddToCartMobile ? (
-				<button ref={mobileBtnAddToCart} onClick={addToCart} id="mobile_btn_add_to_cart" type="button">
-					ADICIONAR AO CARRINHO
-				</button>
-			) : (
-				``
-			)}
+			<button ref={mobileBtnAddToCart} onClick={addToCart} id="mobile_btn_add_to_cart" type="button">
+				ADICIONAR AO CARRINHO
+			</button>
 			<h4 id="product_name">{productData.name}</h4>
 			<ProductImages images={productData.images} />
 			<Route

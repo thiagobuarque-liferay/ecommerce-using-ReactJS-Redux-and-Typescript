@@ -4,7 +4,9 @@ export const SProductsContainer = styled.div`
 	width: 100%;
 	position: relative;
 
-	@media screen and (min-width: 800px) {
+	padding: 0 10px;
+
+	@media screen and (min-width: 1100px) {
 		padding: 0;
 	}
 
@@ -40,7 +42,7 @@ export const SProductsContainer = styled.div`
 			margin-left: 16px;
 		}
 
-		@media screen and (min-width: 1024px) and (max-height: 770px) {
+		@media screen and (min-width: 1024px) {
 			margin-left: 0;
 		}
 	}

@@ -13,8 +13,8 @@ const Header: React.FC<props> = () => {
 	);
 
 	const openCart = (): void => {
-		const $cart = document.getElementById("cart_container");
-		$cart?.classList.remove("hide_cart");
+		const cartContainer = document.getElementById("cart_container");
+		cartContainer?.classList.remove("hide_cart");
 		document.body.style.overflowY = "hidden";
 	};
 

@@ -17,17 +17,10 @@ export const SFooter = styled.footer`
 
 	span {
 		font-size: 14px;
-		color: #313131;
 	}
 
 	span#author {
 		color: var(--highlight-color);
 		margin-top: 8px;
-
-		color: #313131;
-
-		a {
-			color: #313131;
-		}
 	}
 `;

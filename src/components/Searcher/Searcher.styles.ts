@@ -82,8 +82,6 @@ export const SSearcher = styled.form`
 
 		padding: 20px 50px 20px 16px !important;
 
-		color: #313131;
-
 		font-size: 14px;
 		font-weight: 600;
 
@@ -122,7 +120,6 @@ export const SSearchSuggestions = styled.div`
 		text-decoration: none;
 		font-size: 14px;
 		font-weight: 600;
-		color: #313131;
 
 		margin: 0 12px;
 
