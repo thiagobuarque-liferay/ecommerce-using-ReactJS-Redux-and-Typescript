@@ -18,6 +18,7 @@ type AddressFormErrors = {
 
 const AddressForm: React.FC<props> = ({ history }) => {
 	const [userAddress, setUserAddress] = useState<BrazilianAddress | null>(null);
+	const [cepNotFound, setCepNotFound] = useState(false);
 	const inputCEP = useRef<HTMLInputElement>(null);
 
 	const findUserAddress = async (e: any) => {
@@ -25,7 +26,11 @@ const AddressForm: React.FC<props> = ({ history }) => {
 		if (!inputCEP.current) return;
 
 		let isValidCEP = validateCEP(inputCEP.current.value);
-		if (isValidCEP) setUserAddress(await getUserAddressByCEP(inputCEP.current.value));
+		try {
+			if (isValidCEP) setUserAddress(await getUserAddressByCEP(inputCEP.current.value));
+		} catch (error) {
+			setCepNotFound(true);
+		}
 	};
 
 	const validateForm = (values: HouseAddress) => {
@@ -66,6 +71,7 @@ const AddressForm: React.FC<props> = ({ history }) => {
 					<button type="button" id="btn_submit_cep" onClick={findUserAddress}>
 						Buscar
 					</button>
+					{cepNotFound ? <span className="field_error_message">CEP não encontrado</span> : ``}
 				</div>
 				<AddressDetailsContainer>
 					<div
