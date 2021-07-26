@@ -26,4 +26,7 @@ Disclaimer: All products on this website are from riachuelo.com.br. This is not 
 
 ## Preview
 
-https://user-images.githubusercontent.com/57292581/126845609-362a80c8-0591-4cf0-b381-fdbd5fe5294c.mp4
+
+https://user-images.githubusercontent.com/57292581/127019426-a1768af3-3990-4a5c-85bc-87c3108b833b.mp4
+
+
